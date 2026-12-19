@@ -28,9 +28,13 @@
 <nav aria-label="주요 메뉴"><a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#contact">문의</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-<section class="hero hero--split" style="--h:1">
+<section class="hero" style="--h:1">
 <div class="wrap">
-<div class="hero-text"><h1>다시 만들고,<br><em>새롭게 설계합니다.</em></h1>
+<picture class="scene" aria-hidden="true">
+  <source media="(max-width: 800px)" srcset="assets/hero-sm.webp">
+  <img src="assets/hero.webp" alt="" width="1672" height="941" fetchpriority="high">
+</picture>
+<div class="hero-text"><h1>다시 만들고,<br>새롭게 설계합니다.</h1>
 <p class="lead">AI 에이전트와 자동화 시스템을 설계하고,<br> 실제 서비스로 구현·운영하는 기술 연구실 LABRE입니다.</p>
 <div class="actions"><a class="btn" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">협업·제작 문의 <span aria-hidden="true">↘</span></a></div>
 </div>
@@ -102,7 +106,6 @@
       <small id="message-error" role="alert"></small>
     </div>
     <div hidden><label>웹사이트<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
-    <p class="wide service-note">문의 전송 시 외부 서비스 FormSubmit이 이름, 회신 이메일과 문의 내용을 처리하고 30일간 보관합니다.</p>
     <div class="send-row wide">
       <button class="btn" type="submit" disabled>문의 보내기 <span aria-hidden="true">↗</span></button>
       <p id="inquiry-status" role="status" aria-live="polite"></p>
