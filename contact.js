@@ -77,13 +77,14 @@ form.addEventListener('submit', async event => {
       return showError(M().fail);
     }
     form.reset();
-    status.dataset.state = 'success';
-    status.textContent = M().sent;
+    status.textContent = '';
+    button.innerHTML = M().sent + ' <span aria-hidden="true">✓</span>';
+    button.dataset.done = 'true';
   } catch {
     showError(M().unknown);
   } finally {
     clearTimeout(timer);
-    button.disabled = false;
+    if (!button.dataset.done) button.disabled = false;
     for (const field of fields) field.readOnly = false;
     form.removeAttribute('aria-busy');
   }
