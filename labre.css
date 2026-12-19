@@ -342,3 +342,8 @@ ol span.chip::before{content:"";width:7px;height:7px;border-radius:50%;backgroun
 .shots figure{margin:0}
 .shots figcaption{margin-top:10px;font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8b95a5;text-transform:uppercase}
 @media(max-width:960px){.shots{grid-template-columns:1fr}}
+
+.shots{grid-template-columns:1.6fr 1fr;align-items:start}
+.shots .shot{aspect-ratio:2/1}
+.shots figure:last-child .shot{aspect-ratio:2/1;object-position:top}
+@media(min-width:961px){.capabilities{grid-template-columns:repeat(2,minmax(0,1fr))}.capabilities dl{display:block}}
