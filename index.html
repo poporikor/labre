@@ -16,16 +16,17 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="labre.css?v=20261219d">
+<link rel="stylesheet" href="labre.css?v=20261220b">
 <script type="module" src="reveal.js"></script>
-<script type="module" src="notices.js?v=20261220"></script>
-<script type="module" src="contact.js"></script>
+<script type="module" src="i18n.js?v=20261220"></script>
+<script type="module" src="notices.js?v=20261220b"></script>
+<script type="module" src="contact.js?v=20261220"></script>
 </head>
 <body id="top">
-<header class="nav"><a class="skip-link" href="#main">본문 바로가기</a>
+<header class="nav"><a class="skip-link" href="#main" data-i18n="skip">본문 바로가기</a>
 <div class="wrap">
 <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">LABRE</a>
-<nav aria-label="주요 메뉴"><a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#contact">문의</a></nav>
+<nav aria-label="주요 메뉴"><a href="#about" data-i18n="nav_about">소개</a><a href="#projects" data-i18n="nav_projects">프로젝트</a><a href="#contact" data-i18n="nav_contact">문의</a><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">JA</button><button type="button" data-lang="fil">FIL</button><button type="button" data-lang="vi">VI</button></span></nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="hero" style="--h:1">
@@ -34,97 +35,97 @@
   <source media="(max-width: 800px)" srcset="assets/hero-sm.webp">
   <img src="assets/hero.webp" alt="" width="1672" height="941" fetchpriority="high">
 </picture>
-<div class="hero-text"><h1><span style="color:var(--p-accent)">다시</span> 만들고,<br>새롭게 설계합니다.</h1>
-<p class="lead">AI 에이전트와 자동화 시스템을 설계하고,<br> 실제 서비스로 구현·운영하는 기술 연구실 LABRE입니다.</p>
-<div class="actions"><a class="btn" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">협업·제작 문의 <span aria-hidden="true">↘</span></a></div>
+<div class="hero-text"><h1 data-i18n-html="hero_h1"><span style="color:var(--p-accent)">다시</span> 만들고,<br>새롭게 설계합니다.</h1>
+<p class="lead" data-i18n-html="hero_lead">AI 에이전트와 자동화 시스템을 설계하고,<br> 실제 서비스로 구현·운영하는 기술 연구실 LABRE입니다.</p>
+<div class="actions"><a class="btn" href="#projects" data-i18n-html="hero_btn1">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact" data-i18n-html="hero_btn2">협업·제작 문의 <span aria-hidden="true">↘</span></a></div>
 </div>
 </div></section>
 <section id="about" style="--h:1"><div class="wrap">
-<p class="eyebrow">ABOUT</p><h2>LABRE 소개</h2>
-<p class="statement"><b>LAB</b>은 문제를 해체하고 다시 설계하는 연구소입니다.<br> <b>RE</b>는 기존의 한계를 넘어 새롭게 만든다는 뜻입니다.</p>
+<p class="eyebrow">ABOUT</p><h2 data-i18n="about_h2">LABRE 소개</h2>
+<p class="statement" data-i18n-html="about_stmt"><b>LAB</b>은 문제를 해체하고 다시 설계하는 연구소입니다.<br> <b>RE</b>는 기존의 한계를 넘어 새롭게 만든다는 뜻입니다.</p>
 <div class="capabilities">
-<img class="about-art" src="assets/about.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="주문서와 일정표, 휴대전화에서 이어진 파란 실이 하나의 문서 묶음으로 모이는 업무 자동화 개념도">
+<img class="about-art" src="assets/about.webp" width="1536" height="1024" loading="lazy" decoding="async" data-i18n-alt="about_alt" alt="업무 자동화 개념도">
 <dl>
-<dt>AI 에이전트 오케스트레이션</dt><dd>여러 AI 에이전트가 개발과 운영을 나눠 맡도록 자동화 파이프라인을 설계합니다.</dd>
-<dt>웹·앱 서비스 개발</dt><dd>핵심 기능부터 작게 시작해 기획, 개발, 배포, 유지보수까지 맡습니다.</dd>
-<dt>콘텐츠·커머스 제작</dt><dd>제품을 소개하고 판매하는 데 필요한 영상, 브랜드 디자인, 랜딩페이지를 만듭니다.</dd>
+<dt data-i18n="cap1_t">AI 에이전트 오케스트레이션</dt><dd data-i18n="cap1_d">여러 AI 에이전트가 개발과 운영을 나눠 맡도록 자동화 파이프라인을 설계합니다.</dd>
+<dt data-i18n="cap2_t">웹·앱 서비스 개발</dt><dd data-i18n="cap2_d">핵심 기능부터 작게 시작해 기획, 개발, 배포, 유지보수까지 맡습니다.</dd>
+<dt data-i18n="cap3_t">콘텐츠·커머스 제작</dt><dd data-i18n="cap3_d">제품을 소개하고 판매하는 데 필요한 영상, 브랜드 디자인, 랜딩페이지를 만듭니다.</dd>
 </dl></div>
 </div></section>
 <section id="projects" style="--h:1"><div class="wrap">
-<p class="eyebrow">PROJECTS</p><h2>프로젝트</h2>
+<p class="eyebrow">PROJECTS</p><h2 data-i18n="proj_h2">프로젝트</h2>
 <div class="shots">
 <figure><img class="shot" src="assets/shot-studiolab.svg" width="1100" height="743" loading="lazy" alt="바오 스튜디오랩 스토리보드 대시보드 화면"><figcaption>Bao Studio Lab — Dashboard</figcaption></figure>
 <figure><img class="shot" src="assets/shot-blogre.svg" width="960" height="480" loading="lazy" alt="블로그리 랜딩페이지 화면"><figcaption>Blogre — Landing</figcaption></figure>
-<figure><img class="shot" src="assets/shot-voucherlog.svg" width="800" height="820" loading="lazy" alt="바우처로그 랜딩페이지 화면"><figcaption>VoucherLog — Landing</figcaption></figure>
+<figure><img class="shot" src="assets/shot-voucherlog.svg" width="800" height="820" loading="lazy" data-i18n-alt="alt_voucher" alt=""><figcaption>VoucherLog — Landing</figcaption></figure>
 <figure><img class="shot" src="assets/shot-coinre.svg" width="1105" height="802" loading="lazy" alt="코인리 시장 추세 대시보드 화면"><figcaption>Coinre — Market</figcaption></figure>
 <figure class="phone-figure"><div class="phone"><img src="assets/shot-voucherlog-app.svg" width="344" height="599" loading="lazy" alt="바우처로그 원장 대시보드 모바일 화면"></div><figcaption>VoucherLog — App</figcaption></figure>
 </div>
 <ol>
 <li><a href="#contact">
-<b>01</b><div class="project-name">바오 스튜디오랩 <small>Bao Studio Lab</small></div>
-<p>콘티 승인부터 렌더링·납품까지, 영상 제작 전 과정을 자동화한 올인원 제작 시스템</p><span class="chip">바오크리에이티브</span><strong>문의하기 ↘</strong>
+<b>01</b><div class="project-name" data-i18n-html="p1_name">바오 스튜디오랩 <small>Bao Studio Lab</small></div>
+<p data-i18n="p1_d">콘티 승인부터 렌더링·납품까지, 영상 제작 전 과정을 자동화한 올인원 제작 시스템</p><span class="chip" data-i18n="p1_chip">바오크리에이티브</span><strong data-i18n="ask">문의하기 ↘</strong>
 </a></li>
 <li><a href="https://www.voucherlog.work">
-<b>02</b><div class="project-name">바우처로그 <small>VoucherLog</small></div>
-<p>발달·치료센터의 수기 행정, 바우처 정산, 출퇴근·수납, AI 회기 기록을 하나로 묶는 올인원 운영 솔루션</p><span class="chip">베타 테스트 중</span><strong>방문하기 ↗</strong>
+<b>02</b><div class="project-name" data-i18n-html="p2_name">바우처로그 <small>VoucherLog</small></div>
+<p data-i18n="p2_d">발달·치료센터의 수기 행정, 바우처 정산, 출퇴근·수납, AI 회기 기록을 하나로 묶는 올인원 운영 솔루션</p><span class="chip" data-i18n="chip_beta">베타 테스트 중</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
 <li><a href="https://blogre.site">
-<b>03</b><div class="project-name">블로그리 <small>Blogre</small></div>
-<p>AI 기반 콘텐츠 생성·발행 자동화 웹 플랫폼</p><span class="chip">베타 테스트 중</span><strong>방문하기 ↗</strong>
+<b>03</b><div class="project-name" data-i18n-html="p3_name">블로그리 <small>Blogre</small></div>
+<p data-i18n="p3_d">AI 기반 콘텐츠 생성·발행 자동화 웹 플랫폼</p><span class="chip" data-i18n="chip_beta">베타 테스트 중</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
 <li><a href="#contact">
 <b>04</b><div class="project-name">AdRe</div>
-<p>커머스 소싱·광고·리워드 수익화 자동화 앱</p><span class="chip">개발·고도화 중</span><strong>문의하기 ↘</strong>
+<p data-i18n="p4_d">커머스 소싱·광고·리워드 수익화 자동화 앱</p><span class="chip" data-i18n="p4_chip">개발·고도화 중</span><strong data-i18n="ask">문의하기 ↘</strong>
 </a></li>
 <li><a href="https://coinre.store">
-<b>05</b><div class="project-name">코인리 <small>Coinre</small></div>
-<p>규칙 기반 주문 실행과 리스크 한도, 백테스트 검증을 다루는 퀀트 인프라 플랫폼</p><span class="chip">비공개 베타</span><strong>방문하기 ↗</strong>
+<b>05</b><div class="project-name" data-i18n-html="p5_name">코인리 <small>Coinre</small></div>
+<p data-i18n="p5_d">규칙 기반 주문 실행과 리스크 한도, 백테스트 검증을 다루는 퀀트 인프라 플랫폼</p><span class="chip" data-i18n="p5_chip">비공개 베타</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
 </ol>
 </div></section>
 <section id="contact" style="--h:1"><div class="wrap">
 <div class="contact-grid">
   <div class="contact-copy">
-    <p class="eyebrow">CONTACT</p><h2>협업·제작 문의</h2>
-    <p>이동환 대표<br>AI 에이전트 · 서비스 개발·운영</p>
+    <p class="eyebrow">CONTACT</p><h2 data-i18n="contact_h2">협업·제작 문의</h2>
+    <p data-i18n-html="contact_who">이동환 대표<br>AI 에이전트 · 서비스 개발·운영</p>
     <a href="mailto:contact@labre.work">contact@labre.work ↗</a>
   </div>
   <form id="inquiry" action="https://formsubmit.co/ajax/de053e8a650013ea535c66acde2c94d7" method="post" aria-label="협업·제작 문의" novalidate>
     <div class="field">
-      <label for="sender">이름</label>
+      <label for="sender" data-i18n="f_name">이름</label>
       <input id="sender" name="name" autocomplete="name" required maxlength="60" aria-describedby="sender-error">
       <small id="sender-error" role="alert"></small>
     </div>
     <div class="field">
-      <label for="reply">회신 이메일</label>
+      <label for="reply" data-i18n="f_email">회신 이메일</label>
       <input id="reply" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="reply-error">
       <small id="reply-error" role="alert"></small>
     </div>
     <div class="field wide">
-      <label for="message">문의 내용</label>
-      <textarea id="message" name="message" rows="4" maxlength="3000" required aria-describedby="message-error" placeholder="필요한 서비스나 협업 내용을 알려주세요."></textarea>
+      <label for="message" data-i18n="f_msg">문의 내용</label>
+      <textarea id="message" name="message" rows="4" maxlength="3000" required aria-describedby="message-error" data-i18n-ph="f_ph" placeholder="필요한 서비스나 협업 내용을 알려주세요."></textarea>
       <small id="message-error" role="alert"></small>
     </div>
     <div hidden><label>웹사이트<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
     <div class="send-row wide">
-      <button class="btn" type="submit" disabled>문의 보내기 <span aria-hidden="true">↗</span></button>
+      <button class="btn" type="submit" disabled data-i18n-html="f_send">문의 보내기 <span aria-hidden="true">↗</span></button>
       <p id="inquiry-status" role="status" aria-live="polite"></p>
     </div>
-    <noscript>양식을 보내려면 자바스크립트를 켜거나 이메일로 직접 문의해 주세요.</noscript>
+    <noscript data-i18n="f_noscript">양식을 보내려면 자바스크립트를 켜거나 이메일로 직접 문의해 주세요.</noscript>
   </form>
 </div>
 <footer aria-label="LABRE 소개 및 소식">
   <div class="footer-grid">
     <div class="company">
       <a class="brand" href="#top" aria-label="LABRE 맨 위로"><img src="mark.svg" width="30" height="30" loading="lazy" alt="">LABRE <span aria-hidden="true">↑</span></a>
-      <p>AI 에이전트와 자동화 시스템을 설계하고<br> 웹·앱 서비스를 개발·운영하는 기술 연구실입니다.</p>
+      <p data-i18n-html="foot_desc">AI 에이전트와 자동화 시스템을 설계하고<br> 웹·앱 서비스를 개발·운영하는 기술 연구실입니다.</p>
       <nav aria-label="바로가기">
-        <a href="#about">소개</a><a href="#projects">프로젝트</a><a href="mailto:contact@labre.work">메일 문의</a>
+        <a href="#about" data-i18n="nav_about">소개</a><a href="#projects" data-i18n="nav_projects">프로젝트</a><a href="mailto:contact@labre.work" data-i18n="foot_mail">메일 문의</a>
       </nav>
     </div>
     <div class="news" id="news">
-      <h3>공지사항·업데이트</h3>
-      <div id="notices" aria-live="polite"><p>공지를 불러오는 중입니다.</p></div>
+      <h3 data-i18n="news_h3">공지사항·업데이트</h3>
+      <div id="notices" aria-live="polite"><p data-i18n="news_loading">공지를 불러오는 중입니다.</p></div>
     </div>
   </div>
 </footer>
