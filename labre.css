@@ -380,17 +380,6 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 .lang-switch button:hover{border-color:#96bdff}
 @media(max-width:660px){.lang-switch{margin-left:2px;gap:1px}.lang-switch button{padding:5px 5px;font-size:10px;min-height:28px}header.nav nav{gap:4px}header.nav nav a{min-width:30px;font-size:13px}}
 
-/* 모바일 헤더: 로고+언어 첫 줄, 메뉴 둘째 줄 (겹침·잘림 방지) */
-@media(max-width:660px){
- header.nav .wrap{height:auto;flex-wrap:wrap;align-items:center;padding:12px 0 6px;row-gap:2px}
- header.nav nav{display:contents}
- header.nav .brand{order:1}
- header.nav .lang-switch{order:2;margin-left:auto;gap:2px}
- header.nav .lang-switch button{padding:6px 7px;font-size:11px;min-height:30px}
- header.nav nav a{order:3;min-width:0;line-height:38px;font-size:14px;padding-right:20px;text-align:left}
- main>section.hero{padding-top:132px}
-}
-
 /* 언어 선택 콤보박스 */
 .lang-switch{display:inline-flex;align-items:center}
 .lang-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -398,3 +387,23 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 #lang-select:hover{border-color:#96bdff}
 #lang-select option{background:#1b1e23;color:#f1f5f9}
 @media(max-width:660px){#lang-select{font-size:12px;padding:8px 26px 8px 12px;min-height:34px}}
+
+/* 햄버거 메뉴 */
+.burger{display:none}
+header.nav nav{margin-left:auto}
+header.nav .lang-switch{margin-left:28px}
+@media(max-width:660px){
+ header.nav .wrap{height:64px;flex-wrap:nowrap;align-items:center;gap:10px;padding:0}
+ header.nav .brand{order:1;flex:none}
+ header.nav .lang-switch{order:2;margin-left:auto}
+ header.nav .burger{order:3;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;flex:none;background:#10162066;border:1px solid #f1f5f955;border-radius:999px;cursor:pointer;padding:0}
+ header.nav .burger span{display:block;width:18px;height:2px;background:#f1f5f9;border-radius:2px;transition:transform .2s,opacity .2s}
+ body.menu-open header.nav .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ body.menu-open header.nav .burger span:nth-child(2){opacity:0}
+ body.menu-open header.nav .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ header.nav nav{position:absolute;top:100%;left:0;right:0;margin:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:#141a24f2;backdrop-filter:blur(8px);border-bottom:1px solid #f1f5f94a;padding:8px 6% 14px}
+ body.menu-open header.nav nav{display:flex}
+ header.nav nav a{min-width:0;text-align:left;line-height:52px;font-size:17px;padding:0 4px;border-bottom:1px solid #f1f5f91f}
+ header.nav nav a:last-child{border-bottom:0;text-align:left}
+ main>section.hero{padding-top:108px}
+}
