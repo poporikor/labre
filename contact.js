@@ -69,8 +69,8 @@ form.addEventListener('submit', async event => {
     if (response.status >= 500) {
       return showError('FormSubmit 서비스 오류로 접수 여부를 확인할 수 없습니다. 입력 내용은 유지됩니다. 급한 문의는 이메일을 이용해 주세요.');
     }
-    const result = response.headers.get('content-type')?.includes('application/json')
-      ? await response.json() : {};
+    // FormSubmit sometimes returns JSON with a text/html Content-Type.
+    const result = await response.json();
     if (/activat|verif|confirm|check (your )?(e-?mail|inbox)/i.test(result.message)) {
       return showError('수신 주소 인증이 필요합니다. 이메일로 직접 문의해 주세요.');
     }
