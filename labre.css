@@ -332,3 +332,13 @@ main>section.hero>.wrap{align-items:flex-start}
 ol span.chip{display:inline-flex;align-items:center;gap:8px;justify-self:end;border:1px solid #4a5568;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:#c7d7f5;background:#262c38;white-space:nowrap}
 ol span.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;flex:none}
 @media(max-width:660px){ol span.chip{justify-self:start}}
+
+/* 폰트 대비: 헤드라인 고딕 + 강조 명조 */
+.hero h1 em{font-family:GowunBatang,serif;font-style:normal;font-weight:700;letter-spacing:-.03em;color:#a6caff}
+.statement{font-family:GowunBatang,serif;font-weight:700;letter-spacing:-.03em}
+.project-name small{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.shot{display:block;width:100%;height:auto;border:1px solid #3a414d;border-radius:14px;object-fit:cover;background:#1b1e23}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shots figure{margin:0}
+.shots figcaption{margin-top:10px;font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8b95a5;text-transform:uppercase}
+@media(max-width:960px){.shots{grid-template-columns:1fr}}
