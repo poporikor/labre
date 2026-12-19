@@ -95,8 +95,8 @@ ol a:hover{background:#25282E}
  .hero .hero-text{gap:clamp(13px,2.1svh,22px)}
  .hero .lead{font-size:clamp(15px,4.1vw,18px);line-height:1.58}
  .hero .lead br{display:none}
- .actions{flex-direction:row;width:100%;gap:9px}
- .actions .btn{width:100%;height:50px;padding-inline:12px;gap:3px;font-size:clamp(13px,3.65vw,16px)}
+ .actions{flex-direction:column;align-items:stretch;width:100%;gap:9px}
+ .actions .btn{width:100%;box-sizing:border-box;height:50px;padding-inline:16px;gap:8px;font-size:16px;white-space:normal}
 
  dl{display:block}
  dt{border:0;padding:18px 0 4px}
