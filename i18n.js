@@ -42,16 +42,14 @@ function applyLang(lang){
   document.querySelectorAll("[data-i18n-html]").forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { const v = dict[el.dataset.i18nPh]; if (v != null) el.placeholder = v; });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { const v = dict[el.dataset.i18nAlt]; if (v != null) el.alt = v; });
-  document.querySelectorAll(".lang-switch button").forEach(b => {
-    const on = b.dataset.lang === lang;
-    b.setAttribute("aria-pressed", String(on));
-    b.classList.toggle("on", on);
-  });
+  const sel = document.getElementById("lang-select");
+  if (sel) sel.value = lang;
   localStorage.setItem("labre-lang", lang);
   window.dispatchEvent(new CustomEvent("labre-lang", {detail: lang}));
 }
 window.LABRE_T = T;
 window.LABRE_NOTICE_T = NOTICE_T;
 window.LABRE_MSG = () => MSG[window.__labreLang || "ko"] || MSG.ko;
-document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+const langSelect = document.getElementById("lang-select");
+if (langSelect) langSelect.addEventListener("change", () => applyLang(langSelect.value));
 applyLang(currentLang());
