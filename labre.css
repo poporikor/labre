@@ -368,3 +368,7 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 .shots .shot{object-fit:contain;background:#191c21}
 .phone{width:min(100%,170px);padding:9px 8px;border-radius:28px}
 .phone img{aspect-ratio:9/14;object-fit:contain;background:#f7f4ec;border-radius:20px}
+
+/* 캡처 카드 비율: 검은 여백 없이 화면 비율대로 */
+.shots .shot{aspect-ratio:16/10;object-fit:cover;object-position:top center;background:#191c21}
+.phone img{aspect-ratio:9/19;object-fit:cover;object-position:top center;background:#f7f4ec}
