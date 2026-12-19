@@ -363,3 +363,8 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 .phone-figure figcaption{text-align:center}
 @media(max-width:960px){.shots{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.shots{grid-template-columns:1fr}}
+
+/* 캡처 잘림 수정: 전체 화면이 보이게 */
+.shots .shot{object-fit:contain;background:#191c21}
+.phone{width:min(100%,170px);padding:9px 8px;border-radius:28px}
+.phone img{aspect-ratio:9/14;object-fit:contain;background:#f7f4ec;border-radius:20px}
