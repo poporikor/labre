@@ -3,6 +3,7 @@ const button = form.querySelector('button');
 const status = document.querySelector('#inquiry-status');
 const fields = ['name', 'email', 'message'].map(name => form.elements.namedItem(name));
 const attempts = [];
+const loadedAt = Date.now();
 
 function showError(message) {
   status.dataset.state = 'error';
@@ -41,6 +42,8 @@ form.addEventListener('submit', async event => {
   }
   const payload = Object.fromEntries(new FormData(form));
   if (payload._honey) return showError('입력 내용을 확인해 주세요.');
+  if (Date.now() - loadedAt < 3000) return showError('잠시 후 다시 시도해 주세요.');
+  if ((payload.message.match(/https?:\/\//gi) || []).length > 2) return showError('링크는 최대 2개까지 넣을 수 있습니다.');
   const now = Date.now();
   while (attempts.length && now - attempts[0] >= 600000) attempts.shift();
   if (attempts.length >= 5) return showError('요청이 많습니다. 10분 후 다시 시도해 주세요.');
@@ -59,6 +62,7 @@ form.addEventListener('submit', async event => {
       body: JSON.stringify({
         ...payload,
         _subject: 'LABRE 홈페이지 문의',
+        _blacklist: 'viagra, casino, crypto giveaway, loan offer, seo service, backlink',
         _url: location.origin + location.pathname
       }),
       signal: controller.signal,
