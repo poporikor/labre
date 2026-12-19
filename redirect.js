@@ -21,6 +21,10 @@ const OFFICIAL_URL = "";
   // e.g. /card -> https://labre.kr/?src=card
   try {
     var src = new URLSearchParams(window.location.search).get("src");
+    if (!src) {
+      var m = window.location.pathname.match(/\/(card|id)(\/index\.html)?\/?$/);
+      if (m) src = m[1];
+    }
     if (src && target.indexOf("src=") === -1) {
       target += (target.indexOf("?") === -1 ? "?" : "&") + "src=" + encodeURIComponent(src);
     }
