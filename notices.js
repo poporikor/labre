@@ -22,7 +22,7 @@ function entry(item) {
 }
 async function update() {
   try {
-    const response = await fetch('./notices.json', {cache: 'no-store'});
+    const response = await fetch('./notices.json?t=' + Date.now(), {cache: 'no-store'});
     if (!response.ok) throw Error();
     const items = (await response.json()).filter(item => item.published);
     const current = JSON.stringify(items);
