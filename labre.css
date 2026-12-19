@@ -351,3 +351,7 @@ ol span.chip::before{content:"";width:7px;height:7px;border-radius:50%;backgroun
 .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
 .shots .shot,.shots figure:last-child .shot{aspect-ratio:4/3;object-position:top}
 @media(max-width:960px){.shots{grid-template-columns:1fr}}
+
+/* 상태 표기: 칩 대신 강조 텍스트 */
+ol span.chip{border:0;background:none;padding:0;border-radius:0;font-family:GowunBatang,serif;font-size:16px;font-weight:700;letter-spacing:.02em;color:#8fd6a4}
+ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color:#4ade80}
