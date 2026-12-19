@@ -80,7 +80,6 @@ ol a:hover{background:#25282E}
  ol p{grid-column:2}
 
  dt{padding-right:16px}
- .statement br{display:none}
 }
 @media(max-width:660px){
  header.nav .wrap{height:68px}
