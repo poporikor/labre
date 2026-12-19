@@ -3,6 +3,12 @@
     "category": "공지",
     "title": "LABRE 사이트 오픈과 프로젝트 문의 안내",
     "body": "LABRE 공식 사이트를 열었습니다. 프로젝트 제작·협업 문의는 하단 문의 폼이나 contact@labre.work 로 보내 주세요. 만들려는 서비스와 필요한 기능을 정리해 주시면 확인 후 답변드립니다.",
+    "body_i18n": {
+      "en": "The official LABRE website is now open. For project production or partnership inquiries, use the inquiry form below or email contact@labre.work. Tell us about the service you want to build and the features you need, and we will get back to you after review.",
+      "ja": "LABRE公式サイトを開設しました。プロジェクト制作・協業のご相談は、下部の問い合わせフォームまたは contact@labre.work へお送りください。作りたいサービスと必要な機能を整理してお送りいただければ、確認のうえご返信いたします。",
+      "fil": "Bukas na ang opisyal na website ng LABRE. Para sa project production o partnership inquiries, gamitin ang inquiry form sa ibaba o mag-email sa contact@labre.work. Ilarawan ang serbisyong gusto ninyong buuin at ang mga feature na kailangan, at babalikan namin kayo pagkatapos ng review.",
+      "vi": "Trang chính thức của LABRE đã mở. Để liên hệ về sản xuất dự án hoặc hợp tác, vui lòng dùng biểu mẫu liên hệ bên dưới hoặc gửi email tới contact@labre.work. Hãy mô tả dịch vụ bạn muốn xây dựng và các tính năng cần thiết, chúng tôi sẽ phản hồi sau khi xem xét."
+    },
     "date": "2026-12-20",
     "link": "",
     "published": true
@@ -11,6 +17,12 @@
     "category": "서비스 업데이트",
     "title": "바오 스튜디오랩 운영 중",
     "body": "영상 자동화 파이프라인 바오 스튜디오랩을 크몽 바오크리에이티브를 통해 운영하고 있습니다. 콘티 승인부터 렌더링, 납품까지 한 흐름으로 관리합니다.",
+    "body_i18n": {
+      "en": "Bao Studio Lab, our video automation pipeline, is operating through Bao Creative on Kmong. It manages the whole flow in one place, from storyboard approval to rendering and delivery.",
+      "ja": "動画自動化パイプライン「Bao Studio Lab」を、KmongのBao Creativeを通じて運営しています。コンテ承認からレンダリング、納品までを一つの流れで管理します。",
+      "fil": "Gumagana ang Bao Studio Lab, ang aming video automation pipeline, sa pamamagitan ng Bao Creative sa Kmong. Pinamamahalaan nito ang buong proseso sa iisang lugar, mula storyboard approval hanggang rendering at delivery.",
+      "vi": "Bao Studio Lab, hệ thống tự động hóa video của chúng tôi, đang vận hành qua Bao Creative trên Kmong. Hệ thống quản lý toàn bộ quy trình tại một nơi, từ phê duyệt storyboard đến render và bàn giao."
+    },
     "date": "2026-12-19",
     "link": "https://kmong.com/@바오크리에이티브",
     "published": true
@@ -19,6 +31,12 @@
     "category": "서비스 업데이트",
     "title": "바우처로그 베타 테스트 중",
     "body": "발달재활 바우처 기관을 위한 기록·정산 서비스 바우처로그가 베타 테스트 중입니다. 회기 기록과 정산 흐름을 다듬고 있습니다.",
+    "body_i18n": {
+      "en": "VoucherLog, a records and settlement service for developmental rehabilitation voucher centers, is in beta testing. We are refining the session record and settlement workflow.",
+      "ja": "発達リハビリ・バウチャー機関向けの記録・精算サービス「VoucherLog」がベータテスト中です。セッション記録と精算の流れを磨いています。",
+      "fil": "Beta testing na ang VoucherLog, isang records at settlement service para sa developmental rehabilitation voucher centers. Pinapahusay namin ang session record at settlement workflow.",
+      "vi": "VoucherLog, dịch vụ ghi chép và quyết toán cho các trung tâm voucher phục hồi phát triển, đang trong giai đoạn thử nghiệm beta. Chúng tôi đang hoàn thiện quy trình ghi chép buổi trị liệu và quyết toán."
+    },
     "date": "2026-12-19",
     "link": "https://www.voucherlog.work",
     "published": true
@@ -27,6 +45,12 @@
     "category": "서비스 업데이트",
     "title": "블로그리 베타 테스트 중",
     "body": "블로그 발행과 수익형 링크 운영을 돕는 자동화 플랫폼 블로그리가 베타 테스트 중입니다.",
+    "body_i18n": {
+      "en": "Blogre, an automation platform that helps with blog publishing and monetized link operations, is in beta testing.",
+      "ja": "ブログ投稿と収益化リンク運営を支援する自動化プラットフォーム「Blogre」がベータテスト中です。",
+      "fil": "Beta testing na ang Blogre, isang automation platform na tumutulong sa blog publishing at monetized link operations.",
+      "vi": "Blogre, nền tảng tự động hóa hỗ trợ đăng blog và vận hành liên kết kiếm tiền, đang trong giai đoạn thử nghiệm beta."
+    },
     "date": "2026-12-18",
     "link": "https://blogre.site",
     "published": true
@@ -35,6 +59,12 @@
     "category": "서비스 업데이트",
     "title": "코인리 비공개 베타 진행 중",
     "body": "규칙 기반 주문 실행과 리스크 한도, 백테스트 검증을 다루는 코인리가 비공개 베타로 운영 중입니다. 공개 일정은 추후 공지하겠습니다.",
+    "body_i18n": {
+      "en": "Coinre, which covers rule-based order execution, risk limits, and backtest verification, is running as a private beta. The public launch schedule will be announced later.",
+      "ja": "ルールベースの注文執行とリスク上限、バックテスト検証を扱う「Coinre」は非公開ベータで運営中です。公開時期は後日お知らせします。",
+      "fil": "Tumatakbo bilang private beta ang Coinre, na sumasaklaw sa rule-based order execution, risk limits, at backtest verification. Ia-announce ang public launch schedule sa ibang araw.",
+      "vi": "Coinre, nền tảng xử lý thực thi lệnh theo quy tắc, giới hạn rủi ro và kiểm chứng backtest, đang vận hành dưới dạng beta kín. Lịch ra mắt công khai sẽ được thông báo sau."
+    },
     "date": "2026-12-18",
     "link": "https://coinre.store",
     "published": true
