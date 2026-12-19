@@ -347,3 +347,7 @@ ol span.chip::before{content:"";width:7px;height:7px;border-radius:50%;backgroun
 .shots .shot{aspect-ratio:2/1}
 .shots figure:last-child .shot{aspect-ratio:2/1;object-position:top}
 @media(min-width:961px){.capabilities{grid-template-columns:repeat(2,minmax(0,1fr))}.capabilities dl{display:block}}
+
+.shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots .shot,.shots figure:last-child .shot{aspect-ratio:4/3;object-position:top}
+@media(max-width:960px){.shots{grid-template-columns:1fr}}
