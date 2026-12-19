@@ -315,3 +315,20 @@ main>section#projects>.wrap{gap:clamp(16px,3svh,36px)}
  .hero__art,.about-art,.projects-art{transition:scale .65s ease-out}
  :is(.hero__art,.about-art,.projects-art):hover{scale:1.012}
 }
+
+/* 2026-12-19 젊은 조직 톤: 고딕 헤드라인, 라벨, 상태 칩, 사진 없는 타이포 레이아웃 */
+.hero h1,.statement{font-family:LabreUI,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.12}
+.eyebrow{margin:0;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.22em;color:#7fb0ff}
+.hero .eyebrow{color:#7fb0ff}
+main>section.hero{text-align:left}
+main>section.hero>.wrap{align-items:flex-start}
+@media(min-width:961px){
+ main>section.hero.hero--split>.wrap{display:flex;flex-direction:column}
+ .hero h1{font-size:clamp(56px,7vw,104px)}
+ .capabilities{grid-template-columns:1fr}
+ .capabilities dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ .capabilities dd+dt{margin-top:0}
+}
+ol span.chip{display:inline-flex;align-items:center;gap:8px;justify-self:end;border:1px solid #4a5568;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:#c7d7f5;background:#262c38;white-space:nowrap}
+ol span.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;flex:none}
+@media(max-width:660px){ol span.chip{justify-self:start}}
