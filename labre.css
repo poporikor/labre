@@ -373,3 +373,9 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 .phone img{aspect-ratio:9/19;object-fit:cover;object-position:top center;background:#f7f4ec}
 
 .phone img{aspect-ratio:auto;height:auto;object-fit:contain}
+
+.lang-switch{display:inline-flex;gap:2px;margin-left:8px}
+.lang-switch button{background:transparent;border:1px solid #f1f5f955;color:inherit;font:600 12px/1 inherit;padding:7px 8px;cursor:pointer;border-radius:999px;min-height:32px}
+.lang-switch button.on{background:#f1f5f9;color:#101620}
+.lang-switch button:hover{border-color:#96bdff}
+@media(max-width:660px){.lang-switch{margin-left:2px;gap:1px}.lang-switch button{padding:5px 5px;font-size:10px;min-height:28px}header.nav nav{gap:4px}header.nav nav a{min-width:30px;font-size:13px}}
