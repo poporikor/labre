@@ -55,17 +55,12 @@ form.addEventListener('submit', async event => {
   status.dataset.state = 'pending';
   status.textContent = M().sending;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 90000);
+  const timer = setTimeout(() => controller.abort(), 30000);
   try {
     const response = await fetch(form.action, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({
-        ...payload,
-        _subject: 'LABRE 홈페이지 문의',
-        _blacklist: 'viagra, casino, crypto giveaway, loan offer, seo service, backlink',
-        _url: location.origin + location.pathname
-      }),
+      body: JSON.stringify(payload),
       signal: controller.signal,
       redirect: 'error',
       credentials: 'omit',
@@ -74,7 +69,6 @@ form.addEventListener('submit', async event => {
     if (response.status >= 500) {
       return showError(M().server);
     }
-    // FormSubmit sometimes returns JSON with a text/html Content-Type.
     const result = await response.json();
     if (/activat|verif|confirm|check (your )?(e-?mail|inbox)/i.test(result.message)) {
       return showError(M().auth);
@@ -83,13 +77,14 @@ form.addEventListener('submit', async event => {
       return showError(M().fail);
     }
     form.reset();
-    status.dataset.state = 'success';
-    status.textContent = M().sent;
+    status.textContent = '';
+    button.innerHTML = M().sent + ' <span aria-hidden="true">✓</span>';
+    button.dataset.done = 'true';
   } catch {
     showError(M().unknown);
   } finally {
     clearTimeout(timer);
-    button.disabled = false;
+    if (!button.dataset.done) button.disabled = false;
     for (const field of fields) field.readOnly = false;
     form.removeAttribute('aria-busy');
   }

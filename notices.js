@@ -12,7 +12,8 @@ function entry(item) {
   const date = node('time', item.date.replaceAll('-', '.'));
   date.dateTime = item.date;
   const lang = window.__labreLang || 'ko'; const tr = (window.LABRE_NOTICE_T || {}); const cat = (tr[item.category] || {})[lang] || item.category; const ttl = (tr[item.title] || {})[lang] || item.title; summary.append(node('span', cat), node('strong', (item.sample ? '[샘플] ' : '') + ttl), date);
-  row.append(summary, node('p', item.body));
+  const body = (item.body_i18n && item.body_i18n[lang]) || item.body;
+  row.append(summary, node('p', body));
   if (item.link && /^https:\/\//i.test(item.link)) {
     const link = node('a', (window.LABRE_MSG ? window.LABRE_MSG().link : '관련 링크 열기 ↗'));
     link.href = item.link;
