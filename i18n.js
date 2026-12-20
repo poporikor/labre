@@ -21,10 +21,22 @@ ja:{required:"必須項目です。",email:"正しいメールアドレスを入
 fil:{required:"Kinakailangan ang field na ito.",email:"Maglagay ng wastong email address.",toolong:"Lumampas ang input sa maximum na haba.",check:"Pakisuri ang inyong input.",wait:"Subukan ulit makalipas ang ilang sandali.",links:"Hanggang 2 link lang ang puwede.",many:"Masyadong maraming request. Subukan ulit pagkalipas ng 10 minuto.",sending:"Ipinapadala.",server:"Hindi makumpirma ang pagtanggap dahil sa server error. Naka-save ang input ninyo. Para sa urgent, mag-email na lang.",auth:"Kailangan ng recipient verification. Mag-email na lang nang direkta.",fail:"Hindi makumpirma ang pagpapadala. Mag-email na lang nang direkta.",sent:"Naipadala na",unknown:"Hindi makumpirma ang pagpapadala. Mag-email na lang nang direkta.",link:"Buksan ang kaugnay na link ↗",empty:"Wala pang anunsyo.",loadfail:"Hindi ma-load ang mga anunsyo. I-refresh ang page."},
 vi:{required:"Trường này là bắt buộc.",email:"Vui lòng nhập địa chỉ email hợp lệ.",toolong:"Nội dung vượt quá độ dài cho phép.",check:"Vui lòng kiểm tra lại nội dung đã nhập.",wait:"Vui lòng thử lại sau giây lát.",links:"Chỉ được chèn tối đa 2 liên kết.",many:"Quá nhiều yêu cầu. Vui lòng thử lại sau 10 phút.",sending:"Đang gửi.",server:"Không thể xác nhận đã nhận do lỗi máy chủ. Nội dung đã nhập vẫn được giữ. Nếu gấp, vui lòng dùng email.",auth:"Cần xác thực địa chỉ nhận. Vui lòng liên hệ trực tiếp qua email.",fail:"Không thể xác nhận đã gửi. Vui lòng liên hệ trực tiếp qua email.",sent:"Đã gửi",unknown:"Không thể xác nhận đã gửi. Vui lòng liên hệ trực tiếp qua email.",link:"Mở liên kết liên quan ↗",empty:"Chưa có thông báo nào.",loadfail:"Không tải được thông báo. Vui lòng tải lại trang."}
 };
-const LANGS = ["ko","en","ja","fil","vi"];
+const language = document.getElementById("lang-select");
+const LANGS = Array.from(language.options, option => option.value);
+const headerLabels = {
+  ko: ["언어 선택", "주요 메뉴"],
+  en: ["Select language", "Main navigation"],
+  ja: ["言語を選択", "メインメニュー"],
+  fil: ["Pumili ng wika", "Pangunahing menu"],
+  vi: ["Chọn ngôn ngữ", "Điều hướng chính"]
+};
 function currentLang(){
-  const saved = localStorage.getItem("labre-lang");
-  if (LANGS.includes(saved)) return saved;
+  try {
+    const saved = localStorage.getItem("labre-lang");
+    if (LANGS.includes(saved)) return saved;
+  } catch {
+    // Storage may be disabled by the browser.
+  }
   const nav = (navigator.language || "ko").toLowerCase();
   if (nav.startsWith("ja")) return "ja";
   if (nav.startsWith("fil") || nav.startsWith("tl")) return "fil";
@@ -35,21 +47,25 @@ function currentLang(){
 function applyLang(lang){
   if (!LANGS.includes(lang)) lang = "ko";
   window.__labreLang = lang;
-  document.documentElement.lang = lang === "fil" ? "fil" : lang;
+  document.documentElement.lang = lang;
   const dict = T[lang];
   document.title = dict.title;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v != null) el.textContent = v; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { const v = dict[el.dataset.i18nPh]; if (v != null) el.placeholder = v; });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { const v = dict[el.dataset.i18nAlt]; if (v != null) el.alt = v; });
-  const sel = document.getElementById("lang-select");
-  if (sel) sel.value = lang;
-  localStorage.setItem("labre-lang", lang);
+  language.value = lang;
+  document.querySelector(".lang-label").textContent = headerLabels[lang][0];
+  document.querySelector("header nav").setAttribute("aria-label", headerLabels[lang][1]);
+  try {
+    localStorage.setItem("labre-lang", lang);
+  } catch {
+    // The current page can still switch languages without persistence.
+  }
   window.dispatchEvent(new CustomEvent("labre-lang", {detail: lang}));
 }
 window.LABRE_T = T;
 window.LABRE_NOTICE_T = NOTICE_T;
 window.LABRE_MSG = () => MSG[window.__labreLang || "ko"] || MSG.ko;
-const langSelect = document.getElementById("lang-select");
-if (langSelect) langSelect.addEventListener("change", () => applyLang(langSelect.value));
+language.addEventListener("change", () => applyLang(language.value));
 applyLang(currentLang());
