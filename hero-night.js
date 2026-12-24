@@ -15,6 +15,7 @@
   var video = hero ? hero.querySelector('.night-video') : null;
   var canvas = hero ? hero.querySelector('.night-canvas') : null;
   var dustBox = hero ? hero.querySelector('.night-dust') : null;
+  var person = hero ? hero.querySelector('.night-person') : null;
   var pauseBtn = hero ? hero.querySelector('.hero-pause') : null;
   var svg = document.getElementById('beamSvg');
   var guide = document.getElementById('beamGuide');
@@ -196,7 +197,7 @@
     return out;
   })();
   var FLOW = { period: 276, speed: 190, core: 58, mid: 104, halo: 152 };
-  var beam = { len: 0, p0: 0, nodes: [], beaconLen: 0, beaconY: 0, railX: 0, docH: 0, heroBottom: 0, heroH: 0 };
+  var beam = { len: 0, p0: 0, nodes: [], beaconLen: 0, beaconY: 0, railX: 0, docH: 0, heroBottom: 0, heroH: 0, firstY: 0, lastY: 0 };
 
   function docTop(el) {
     var y = 0;
@@ -314,6 +315,8 @@
 
     var L = core.getTotalLength();
     beam.len = L;
+    beam.firstY = core.getPointAtLength(0).y;
+    beam.lastY = core.getPointAtLength(L).y;
     beam.railX = railX;
     beam.heroH = sr.height;
     beam.heroBottom = heroBottom;
@@ -349,20 +352,54 @@
     apply();
   }
 
+  /* path length whose page-Y is the given Y (the rail path only goes downward in Y) */
+  function lenAtY(targetY) {
+    var L = beam.len || 0;
+    if (!L) return 0;
+    if (targetY <= beam.firstY) return 0;
+    if (targetY >= beam.lastY) return L;
+    var lo = 0, hi = L;
+    for (var i = 0; i < 26; i++) {
+      var mid = (lo + hi) / 2;
+      if (core.getPointAtLength(mid).y <= targetY) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
+  /* foreground back-view figure: faster parallax layer (scene 1.0 → figure 1.0 + 0.15 desktop / 0.08 mobile) + tiny scale */
+  function applyParallax(y) {
+    if (!person) return;
+    var narrow = (window.innerWidth || document.documentElement.clientWidth) <= 720;
+    var f = narrow ? 0.08 : 0.15;
+    var ty = -(y * f);
+    var sc = 1 + y * (narrow ? 0.00004 : 0.00007);
+    if (sc > 1.12) sc = 1.12;
+    person.style.setProperty('--person-y', ty.toFixed(2) + 'px');
+    person.style.setProperty('--person-s', sc.toFixed(4));
+    window.__nightPerson = { y: +ty.toFixed(2), s: +sc.toFixed(4), scroll: y };
+  }
+
   var ticking = false;
   function apply() {
     ticking = false;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    var maxScroll = Math.max(1, docH - window.innerHeight);
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var maxScroll = Math.max(1, docH - vh);
     var q = clamp(y / maxScroll, 0, 1);
-    var lead = window.innerHeight * 0.22;
-    var qq = clamp((y + lead) / (maxScroll + lead), 0, 1);
-    var p = clamp(beam.p0 + (1 - beam.p0) * qq, beam.p0, 1);
-    if (q >= 0.995) p = 1;
     var L = beam.len || 1;
 
-    var drawn = Math.max(14, L * p); if (drawn > L) drawn = L;
+    /* length clamp: the light beam only reaches the bottom edge of the viewport that is visible right now
+       (a little above the edge so the tip spark stays on screen). Unread page below stays dark until scrolled. */
+    var tipGap = Math.min(78, Math.max(26, vh * 0.075));
+    var tipY = y + vh - tipGap;
+    var drawn = lenAtY(tipY);
+    if (q >= 0.998) drawn = L;                       /* very last screen → footer beacon = 100 % */
+    drawn = clamp(drawn, Math.min(14, L), L);
+    var p = drawn / L;
+
+    applyParallax(y);
+
     var off = L - drawn;
     wide.style.strokeDashoffset = off;
     mid.style.strokeDashoffset = off;
@@ -386,6 +423,7 @@
 
     window.__nightBeam = {
       p: p, p0: beam.p0, q: q, len: L, railX: beam.railX, heroH: beam.heroH, heroBottom: beam.heroBottom, docH: docH,
+      vh: vh, tipY: tipY, firstY: beam.firstY, lastY: beam.lastY,
       sparkX: pt.x, sparkY: pt.y, drawn: drawn,
       nodes: beam.nodes.map(function (n) { return { x: n.x, y: n.y, len: n.len }; }),
       beaconY: beam.beaconY, beaconLen: beam.beaconLen,
