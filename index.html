@@ -17,10 +17,12 @@
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="labre.css?v=20261220k">
+<link rel="stylesheet" href="hero-night.css?v=20261224a">
 <script type="module" src="reveal.js"></script>
 <script type="module" src="i18n.js?v=20261220k"></script>
 <script type="module" src="notices.js?v=20261220e"></script>
 <script type="module" src="contact.js?v=20261220d"></script>
+<script type="module" src="hero-night.js?v=20261224a"></script>
 </head>
 <body id="top">
 <header class="nav"><a class="skip-link" href="#main" data-i18n="skip">본문 바로가기</a>
@@ -31,17 +33,25 @@
 <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
 </div></header>
 <main id="main" tabindex="-1">
-<section class="hero" style="--h:1">
+<section class="hero hero--night" id="hero" style="--h:1" aria-label="LABRE 설계자의 밤">
+<div class="scene night-scene" aria-hidden="true">
+  <img class="night-poster" src="assets/hero_night_2k.webp?v=night1" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+  <video class="night-video" autoplay muted loop playsinline preload="auto" poster="assets/hero_night_poster.webp?v=night1" tabindex="-1" aria-hidden="true">
+    <source src="assets/hero_night_loop.mp4?v=night1" type="video/mp4">
+  </video>
+  <canvas class="night-canvas" width="1600" height="900" aria-hidden="true"></canvas>
+  <div class="night-glow" aria-hidden="true"></div>
+  <div class="night-dust" aria-hidden="true"></div>
+  <div class="night-scrim" aria-hidden="true"></div>
+</div>
 <div class="wrap">
-<picture class="scene" aria-hidden="true">
-  <source media="(max-aspect-ratio: 11/20)" srcset="assets/hero-sm.webp?v=cobalt" width="887" height="1774">
-  <img src="assets/hero.webp?v=cobalt" alt="" width="3344" height="1882" fetchpriority="high">
-</picture>
-<div class="hero-text"><h1 data-i18n-html="hero_h1"><span style="color:var(--p-accent)">다시</span> 만들고,<br>새롭게 설계합니다.</h1>
+<div class="hero-text"><p class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">THE ARCHITECT'S NIGHT · 설계자의 밤</p><h1 data-i18n-html="hero_h1"><span style="color:var(--p-accent)">다시</span> 만들고,<br>새롭게 설계합니다.</h1>
 <p class="lead" data-i18n-html="hero_lead">AI 에이전트와 자동화 시스템을 설계하고,<br> 실제 서비스로 구현·운영하는 기술 연구실 LABRE입니다.</p>
 <div class="actions"><a class="btn" href="#projects" data-i18n-html="hero_btn1">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact" data-i18n-html="hero_btn2">협업·제작 문의 <span aria-hidden="true">↘</span></a></div>
 </div>
-</div></section>
+</div>
+<button class="hero-pause" type="button" aria-pressed="false" aria-label="배경 모션 일시정지"><span aria-hidden="true"></span><em>MOTION</em></button>
+</section>
 <section id="about" style="--h:1"><div class="wrap">
 <p class="eyebrow">ABOUT</p><h2 data-i18n="about_h2">LABRE 소개</h2>
 <p class="statement" data-i18n-html="about_stmt"><b>LAB</b>은 문제를 해체하고 다시 설계하는 연구소입니다.<br> <b>RE</b>는 기존의 한계를 넘어 새롭게 만든다는 뜻입니다.</p>
@@ -63,23 +73,23 @@
 <figure class="phone-figure"><div class="phone"><img src="assets/shot-voucherlog-app.svg" width="344" height="599" loading="lazy" alt="바우처로그 원장 대시보드 모바일 화면"></div><figcaption>VoucherLog — App</figcaption></figure>
 </div>
 <ol>
-<li><a href="https://baostudio.work">
+<li><span class="node-dot" aria-hidden="true"></span><a href="https://baostudio.work">
 <b>01</b><div class="project-name" data-i18n-html="p1_name">바오 스튜디오랩 <small>Bao Studio Lab</small></div>
 <p data-i18n="p1_d">AI 에이전트가 콘티 승인부터 렌더링·납품까지 자동화하는 올인원 영상 제작 스튜디오</p><span class="chip" data-i18n="p1_chip">바오크리에이티브</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
-<li><a href="https://www.voucherlog.work">
+<li><span class="node-dot" aria-hidden="true"></span><a href="https://www.voucherlog.work">
 <b>02</b><div class="project-name" data-i18n-html="p2_name">바우처로그 <small>VoucherLog</small></div>
 <p data-i18n="p2_d">발달·치료센터의 수기 행정, 바우처 정산, 출퇴근·수납, AI 회기 기록을 하나로 묶는 올인원 운영 솔루션</p><span class="chip" data-i18n="chip_beta">베타 테스트 중</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
-<li><a href="https://blogre.site">
+<li><span class="node-dot" aria-hidden="true"></span><a href="https://blogre.site">
 <b>03</b><div class="project-name" data-i18n-html="p3_name">블로그리 <small>Blogre</small></div>
 <p data-i18n="p3_d">AI 기반 콘텐츠 생성·발행 자동화 웹 플랫폼</p><span class="chip" data-i18n="chip_beta">베타 테스트 중</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
-<li><a href="#contact">
+<li><span class="node-dot" aria-hidden="true"></span><a href="#contact">
 <b>04</b><div class="project-name">AdRe</div>
 <p data-i18n="p4_d">커머스 소싱·광고·리워드 수익화 자동화 앱</p><span class="chip" data-i18n="p4_chip">개발·고도화 중</span><strong data-i18n="ask">문의하기 ↘</strong>
 </a></li>
-<li><a href="https://coinre.store">
+<li><span class="node-dot" aria-hidden="true"></span><a href="https://coinre.store">
 <b>05</b><div class="project-name" data-i18n-html="p5_name">코인리 <small>Coinre</small></div>
 <p data-i18n="p5_d">규칙 기반 주문 실행과 리스크 한도, 백테스트 검증을 다루는 퀀트 인프라 플랫폼</p><span class="chip" data-i18n="p5_chip">비공개 베타</span><strong data-i18n="visit">방문하기 ↗</strong>
 </a></li>
@@ -116,6 +126,7 @@
     <noscript data-i18n="f_noscript">양식을 보내려면 자바스크립트를 켜거나 이메일로 직접 문의해 주세요.</noscript>
   </form>
 </div>
+<span class="beacon" id="beacon" aria-hidden="true"><i></i></span>
 <footer aria-label="LABRE 소개 및 소식">
   <div class="footer-grid">
     <div class="company">
@@ -132,6 +143,33 @@
   </div>
 </footer>
 </div></section>
+<div class="beam-layer" aria-hidden="true">
+  <svg id="beamSvg" class="beam-svg" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <filter id="sparkBlur" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+      <filter id="flowBlur" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="4.5"/>
+      </filter>
+      <!-- mask = only the part of the rail already drawn by scroll, so comets never run ahead of the reveal -->
+      <mask id="beamMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <path id="beamMaskPath" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      </mask>
+    </defs>
+    <path id="beamGuide" class="beam-guide"/>
+    <path id="beamWide" class="beam-wide"/>
+    <path id="beamMid" class="beam-mid"/>
+    <path id="beamCore" class="beam-core"/>
+    <g id="beamFlowGroup" mask="url(#beamMask)">
+      <path id="beamFlowHalo" class="beam-flow-halo"/>
+      <path id="beamFlowMid" class="beam-flow-mid"/>
+      <path id="beamFlowCore" class="beam-flow"/>
+    </g>
+    <circle id="beamSparkHalo" class="beam-spark-halo" r="15" cx="-100" cy="-100"/>
+    <circle id="beamSpark" class="beam-spark" r="3.6" cx="-100" cy="-100"/>
+  </svg>
+</div>
 </main><script>
 (function(){var b=document.querySelector('.burger'),m=document.getElementById('site-menu');if(!b||!m)return;
 function set(open){document.body.classList.toggle('menu-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');}
