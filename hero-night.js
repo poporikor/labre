@@ -389,10 +389,11 @@
     var q = clamp(y / maxScroll, 0, 1);
     var L = beam.len || 1;
 
-    /* length clamp: the light beam only reaches the bottom edge of the viewport that is visible right now
-       (a little above the edge so the tip spark stays on screen). Unread page below stays dark until scrolled. */
-    var tipGap = Math.min(78, Math.max(26, vh * 0.075));
-    var tipY = y + vh - tipGap;
+    /* length clamp: the light beam tip sits at the vertical centre (50%) of the viewport that is visible
+       right now. At scroll 0 the blueprint-roll start (firstY) can lie below that centre, so keep at least
+       a 45px active spark segment from the start; unread page below stays dark until scrolled. */
+    var tipCenter = y + vh * 0.50;
+    var tipY = Math.max(beam.firstY + 45, tipCenter);
     var drawn = lenAtY(tipY);
     if (q >= 0.998) drawn = L;                       /* very last screen → footer beacon = 100 % */
     drawn = clamp(drawn, Math.min(14, L), L);
@@ -423,7 +424,7 @@
 
     window.__nightBeam = {
       p: p, p0: beam.p0, q: q, len: L, railX: beam.railX, heroH: beam.heroH, heroBottom: beam.heroBottom, docH: docH,
-      vh: vh, tipY: tipY, firstY: beam.firstY, lastY: beam.lastY,
+      vh: vh, tipY: tipY, tipCenter: tipCenter, startY: beam.firstY, firstY: beam.firstY, lastY: beam.lastY,
       sparkX: pt.x, sparkY: pt.y, drawn: drawn,
       nodes: beam.nodes.map(function (n) { return { x: n.x, y: n.y, len: n.len }; }),
       beaconY: beam.beaconY, beaconLen: beam.beaconLen,
