@@ -155,14 +155,14 @@
 
   function placeOffsets(railX) {
     var projWrap = document.querySelector('#projects .wrap');
-    var dotEl = document.querySelector('#projects .project-choice .node-dot');
     var secDotEl = document.querySelector('.node-dot.section-dot');
-    var dotW = dotEl ? dotEl.offsetWidth : 10;
     var secDotW = secDotEl ? secDotEl.offsetWidth : 12;
     if (projWrap) {
       var projLeft = projWrap.getBoundingClientRect().left;
-      root.style.setProperty('--node-off', Math.round(railX - projLeft - dotW / 2) + 'px');
+      var railGap = Math.max(0, projLeft - railX);
+      root.style.setProperty('--node-off', Math.round(railX - projLeft - secDotW / 2) + 'px');
       root.style.setProperty('--sec-node-off', Math.round(railX - projLeft - secDotW / 2) + 'px');
+      root.style.setProperty('--bp-leader-w', Math.round(railGap) + 'px');
     }
     var cWrap = document.querySelector('#contact .wrap');
     var beaconW = beacon ? beacon.offsetWidth : 14;

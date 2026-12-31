@@ -16,14 +16,14 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="labre.css?v=20261231i">
-<link rel="stylesheet" href="hero-night.css?v=20261231d">
-<script type="module" src="reveal.js?v=20261231a"></script>
-<script type="module" src="i18n.js?v=20261231c"></script>
-<script type="module" src="projects.js?v=20261231b"></script>
+<link rel="stylesheet" href="labre.css?v=20261231k">
+<link rel="stylesheet" href="hero-night.css?v=20261231e">
+<script type="module" src="reveal.js?v=20261231b"></script>
+<script type="module" src="i18n.js?v=20261231d"></script>
+<script type="module" src="projects.js?v=20261231c"></script>
 <script type="module" src="notices.js?v=20261220e"></script>
 <script type="module" src="contact.js?v=20261220d"></script>
-<script type="module" src="hero-night.js?v=20261231e"></script>
+<script type="module" src="hero-night.js?v=20261231f"></script>
 </head>
 <body id="top">
 <header class="nav"><a class="skip-link" href="#main" data-i18n="skip">본문 바로가기</a>
@@ -69,131 +69,294 @@
 <span class="node-dot section-dot" data-section="projects" aria-hidden="true"></span>
 <p class="eyebrow">PROJECTS</p><h2 data-i18n="proj_h2">프로젝트</h2>
 <div class="project-showcase">
+<span class="bp-leader" aria-hidden="true"></span>
 <details id="project-studiolab" name="labre-project" open>
-  <summary class="project-choice" aria-labelledby="project-name-studiolab project-status-studiolab">
-    <span class="node-dot" aria-hidden="true"></span>
+  <summary class="project-choice bp-tab" aria-labelledby="project-name-studiolab project-status-studiolab">
     <span class="project-number" aria-hidden="true">01</span>
-    <span>
+    <span class="bp-tab-copy">
       <span class="project-name" id="project-name-studiolab" data-i18n-html="p1_name">바오 스튜디오랩 <small>Bao Studio Lab</small></span>
       <span class="project-status" id="project-status-studiolab" data-i18n="p1_status">운영 중</span>
     </span>
     <span class="project-toggle" aria-hidden="true"></span>
   </summary>
-  <div class="project-panel">
-    <div class="project-media">
-      <figure><div class="project-frame"><img class="shot" src="assets/shot-studiolab.svg" data-i18n-alt="alt_studio" width="1100" height="698" loading="lazy" alt="바오 스튜디오랩 스토리보드 대시보드 화면"></div><figcaption>Bao Studio Lab — Dashboard</figcaption></figure>
+  <div class="project-panel bp-sheet" data-sheet="01">
+    <div class="bp-head">
+      <span class="bp-sheet-id">SHEET 01 / 06</span>
+      <span class="bp-meta">
+        <span class="bp-client" data-i18n="p1_chip">바오크리에이티브</span>
+        <span class="bp-chip" data-i18n="p1_status">운영 중</span>
+      </span>
     </div>
-    <div class="project-copy">
-      <p data-i18n="p1_d">AI 에이전트가 콘티 승인부터 렌더링·납품까지 자동화하는 올인원 영상 제작 스튜디오</p>
-      <span class="project-status" data-i18n="p1_chip">바오크리에이티브</span>
-      <a class="project-link" href="https://baostudio.work" data-i18n="visit">방문하기 ↗</a>
+    <div class="bp-body">
+      <div class="project-media bp-stage">
+        <figure>
+          <div class="project-frame">
+            <div class="bp-pin-wrap">
+              <img class="shot" src="assets/shot-studiolab.svg" data-i18n-alt="alt_studio" width="1100" height="698" loading="lazy" alt="바오 스튜디오랩 스토리보드 대시보드 화면">
+              <button type="button" class="bp-pin" data-call="1" style="left:58.5%;top:24%" aria-label="주석 1: 콘티 승인부터 납품까지 단계">1</button>
+              <button type="button" class="bp-pin" data-call="2" style="left:44.5%;top:30%" aria-label="주석 2: 스토리보드·컷 대시보드">2</button>
+              <button type="button" class="bp-pin" data-call="3" style="left:63.5%;top:89%" aria-label="주석 3: AI 에이전트 렌더 지시 전송">3</button>
+            </div>
+          </div>
+          <figcaption>Bao Studio Lab — Dashboard</figcaption>
+        </figure>
+      </div>
+      <div class="project-copy bp-spec">
+        <h3 class="bp-title" data-i18n-html="p1_name">바오 스튜디오랩 <small>Bao Studio Lab</small></h3>
+        <p class="bp-desc" data-i18n="p1_d">AI 에이전트가 콘티 승인부터 렌더링·납품까지 자동화하는 올인원 영상 제작 스튜디오</p>
+        <ol class="bp-calls" aria-label="화면 주석">
+          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p1_c1">콘티 승인부터 납품까지 단계</span></button></li>
+          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p1_c2">스토리보드·컷 대시보드</span></button></li>
+          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p1_c3">AI 에이전트 렌더 지시 전송</span></button></li>
+        </ol>
+        <div class="bp-actions">
+          <a class="project-link" href="https://baostudio.work" data-i18n="visit">방문하기 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </details>
 <details id="project-voucherlog" name="labre-project">
-  <summary class="project-choice" aria-labelledby="project-name-voucherlog project-status-voucherlog">
-    <span class="node-dot" aria-hidden="true"></span>
+  <summary class="project-choice bp-tab" aria-labelledby="project-name-voucherlog project-status-voucherlog">
     <span class="project-number" aria-hidden="true">02</span>
-    <span>
+    <span class="bp-tab-copy">
       <span class="project-name" id="project-name-voucherlog" data-i18n-html="p2_name">바우처로그 <small>VoucherLog</small></span>
       <span class="project-status" id="project-status-voucherlog" data-i18n="chip_beta">베타 테스트 중</span>
     </span>
     <span class="project-toggle" aria-hidden="true"></span>
   </summary>
-  <div class="project-panel">
-    <div class="project-media">
-      <figure><div class="project-frame"><img class="shot" src="assets/shot-voucherlog.svg" width="1100" height="549" loading="lazy" data-i18n-alt="alt_voucher" alt="바우처로그 랜딩페이지 화면"></div><figcaption>VoucherLog — Landing</figcaption></figure>
-      <figure><div class="project-frame"><div class="phone"><img src="assets/shot-voucherlog-app.svg" data-i18n-alt="alt_app" width="344" height="599" loading="lazy" alt="바우처로그 원장 대시보드 모바일 화면"></div></div><figcaption>VoucherLog — App</figcaption></figure>
+  <div class="project-panel bp-sheet" data-sheet="02">
+    <div class="bp-head">
+      <span class="bp-sheet-id">SHEET 02 / 06</span>
+      <span class="bp-meta">
+        <span class="bp-chip" data-i18n="chip_beta">베타 테스트 중</span>
+      </span>
     </div>
-    <div class="project-copy">
-      <p data-i18n="p2_d">발달·치료센터의 수기 행정, 바우처 정산, 출퇴근·수납, AI 회기 기록을 하나로 묶는 올인원 운영 솔루션</p>
-      <a class="project-link" href="https://www.voucherlog.work" data-i18n="visit">방문하기 ↗</a>
+    <div class="bp-body">
+      <div class="project-media bp-stage">
+        <figure>
+          <div class="project-frame">
+            <div class="bp-pin-wrap">
+              <img class="shot" src="assets/shot-voucherlog.svg" width="1100" height="549" loading="lazy" data-i18n-alt="alt_voucher" alt="바우처로그 랜딩페이지 화면">
+              <button type="button" class="bp-pin" data-call="1" style="left:13.5%;top:22%" aria-label="주석 1: 회기·바우처 관리">1</button>
+              <button type="button" class="bp-pin" data-call="2" style="left:42%;top:5.5%" aria-label="주석 2: 일정·일지·점검 메뉴">2</button>
+              <button type="button" class="bp-pin" data-call="3" style="left:40%;top:37%" aria-label="주석 3: 4가지 역할·5개 언어 안내">3</button>
+            </div>
+          </div>
+          <figcaption>VoucherLog — Landing</figcaption>
+        </figure>
+        <figure>
+          <div class="project-frame">
+            <div class="phone">
+              <div class="bp-pin-wrap bp-pin-wrap--phone">
+                <img src="assets/shot-voucherlog-app.svg" data-i18n-alt="alt_app" width="344" height="599" loading="lazy" alt="바우처로그 원장 대시보드 모바일 화면">
+                <button type="button" class="bp-pin" data-call="1" style="left:66%;top:85.5%" aria-label="주석 1: 회기·바우처 관리">1</button>
+                <button type="button" class="bp-pin" data-call="2" style="left:66%;top:46.5%" aria-label="주석 2: 일정·일지·점검 메뉴">2</button>
+                <button type="button" class="bp-pin" data-call="3" style="left:65%;top:35.5%" aria-label="주석 3: 4가지 역할·5개 언어 안내">3</button>
+              </div>
+            </div>
+          </div>
+          <figcaption>VoucherLog — App</figcaption>
+        </figure>
+      </div>
+      <div class="project-copy bp-spec">
+        <h3 class="bp-title" data-i18n-html="p2_name">바우처로그 <small>VoucherLog</small></h3>
+        <p class="bp-desc" data-i18n="p2_d">발달·치료센터의 수기 행정, 바우처 정산, 출퇴근·수납, AI 회기 기록을 하나로 묶는 올인원 운영 솔루션</p>
+        <ol class="bp-calls" aria-label="화면 주석">
+          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p2_c1">회기·바우처 관리</span></button></li>
+          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p2_c2">일정·일지·점검 메뉴</span></button></li>
+          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p2_c3">4가지 역할·5개 언어 안내</span></button></li>
+        </ol>
+        <div class="bp-actions">
+          <a class="project-link" href="https://www.voucherlog.work" data-i18n="visit">방문하기 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </details>
 <details id="project-blogre" name="labre-project">
-  <summary class="project-choice" aria-labelledby="project-name-blogre project-status-blogre">
-    <span class="node-dot" aria-hidden="true"></span>
+  <summary class="project-choice bp-tab" aria-labelledby="project-name-blogre project-status-blogre">
     <span class="project-number" aria-hidden="true">03</span>
-    <span>
+    <span class="bp-tab-copy">
       <span class="project-name" id="project-name-blogre" data-i18n-html="p3_name">블로그리 <small>Blogre</small></span>
       <span class="project-status" id="project-status-blogre" data-i18n="chip_beta">베타 테스트 중</span>
     </span>
     <span class="project-toggle" aria-hidden="true"></span>
   </summary>
-  <div class="project-panel">
-    <div class="project-media">
-      <figure><div class="project-frame"><img class="shot" src="assets/shot-blogre.svg" data-i18n-alt="alt_blogre" width="960" height="480" loading="lazy" alt="블로그리 랜딩페이지 화면"></div><figcaption>Blogre — Landing</figcaption></figure>
+  <div class="project-panel bp-sheet" data-sheet="03">
+    <div class="bp-head">
+      <span class="bp-sheet-id">SHEET 03 / 06</span>
+      <span class="bp-meta">
+        <span class="bp-chip" data-i18n="chip_beta">베타 테스트 중</span>
+      </span>
     </div>
-    <div class="project-copy">
-      <p data-i18n="p3_d">AI 기반 콘텐츠 생성·발행 자동화 웹 플랫폼</p>
-      <a class="project-link" href="https://blogre.site" data-i18n="visit">방문하기 ↗</a>
+    <div class="bp-body">
+      <div class="project-media bp-stage">
+        <figure>
+          <div class="project-frame">
+            <div class="bp-pin-wrap">
+              <img class="shot" src="assets/shot-blogre.svg" data-i18n-alt="alt_blogre" width="960" height="480" loading="lazy" alt="블로그리 랜딩페이지 화면">
+              <button type="button" class="bp-pin" data-call="1" style="left:75%;top:20%" aria-label="주석 1: 상품 검색부터 예약 발행까지">1</button>
+              <button type="button" class="bp-pin" data-call="2" style="left:76%;top:71%" aria-label="주석 2: 자연어 AI 상품 검색">2</button>
+              <button type="button" class="bp-pin" data-call="3" style="left:24.5%;top:86%" aria-label="주석 3: 예약 시각·발행 상태 설정">3</button>
+            </div>
+          </div>
+          <figcaption>Blogre — Landing</figcaption>
+        </figure>
+      </div>
+      <div class="project-copy bp-spec">
+        <h3 class="bp-title" data-i18n-html="p3_name">블로그리 <small>Blogre</small></h3>
+        <p class="bp-desc" data-i18n="p3_d">AI 기반 콘텐츠 생성·발행 자동화 웹 플랫폼</p>
+        <ol class="bp-calls" aria-label="화면 주석">
+          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p3_c1">상품 검색부터 예약 발행까지</span></button></li>
+          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p3_c2">자연어 AI 상품 검색</span></button></li>
+          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p3_c3">예약 시각·발행 상태 설정</span></button></li>
+        </ol>
+        <div class="bp-actions">
+          <a class="project-link" href="https://blogre.site" data-i18n="visit">방문하기 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </details>
 <details id="project-adre" name="labre-project">
-  <summary class="project-choice" aria-labelledby="project-name-adre project-status-adre">
-    <span class="node-dot" aria-hidden="true"></span>
+  <summary class="project-choice bp-tab" aria-labelledby="project-name-adre project-status-adre">
     <span class="project-number" aria-hidden="true">04</span>
-    <span>
+    <span class="bp-tab-copy">
       <span class="project-name" id="project-name-adre">AdRe</span>
       <span class="project-status" id="project-status-adre" data-i18n="p4_chip">개발·고도화 중</span>
     </span>
     <span class="project-toggle" aria-hidden="true"></span>
   </summary>
-  <div class="project-panel">
-    <div class="project-media">
-      <div class="project-empty" aria-hidden="true">
-        <span class="project-empty-eyebrow">ADRE</span>
-        <span class="project-empty-status" data-i18n="p4_chip">개발·고도화 중</span>
-      </div>
+  <div class="project-panel bp-sheet" data-sheet="04">
+    <div class="bp-head">
+      <span class="bp-sheet-id">SHEET 04 / 06</span>
+      <span class="bp-meta">
+        <span class="bp-chip" data-i18n="p4_chip">개발·고도화 중</span>
+      </span>
     </div>
-    <div class="project-copy">
-      <p data-i18n="p4_d">커머스 소싱·광고·리워드 수익화 자동화 앱</p>
-      <a class="project-link" href="#contact" data-i18n="ask">문의하기 ↘</a>
+    <div class="bp-body">
+      <div class="project-media bp-stage">
+        <div class="bp-empty">
+          <div class="bp-empty-inner">
+            <span class="bp-empty-eyebrow">ADRE · DWG 04</span>
+            <strong class="bp-empty-title" data-i18n="bp_empty_note">화면 준비 중</strong>
+            <span class="bp-empty-sub" data-i18n="bp_empty_sub">실제 서비스 화면이 준비되면 도면에 반영됩니다.</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-copy bp-spec">
+        <h3 class="bp-title">AdRe</h3>
+        <p class="bp-desc" data-i18n="p4_d">커머스 소싱·광고·리워드 수익화 자동화 앱</p>
+        <div class="bp-empty-meta">
+          <span class="bp-empty-badge" data-i18n="p4_chip">개발·고도화 중</span>
+        </div>
+        <div class="bp-actions">
+          <a class="project-link" href="#contact" data-i18n="ask">문의하기 ↘</a>
+        </div>
+      </div>
     </div>
   </div>
 </details>
 <details id="project-coinre" name="labre-project">
-  <summary class="project-choice" aria-labelledby="project-name-coinre project-status-coinre">
-    <span class="node-dot" aria-hidden="true"></span>
+  <summary class="project-choice bp-tab" aria-labelledby="project-name-coinre project-status-coinre">
     <span class="project-number" aria-hidden="true">05</span>
-    <span>
+    <span class="bp-tab-copy">
       <span class="project-name" id="project-name-coinre" data-i18n-html="p5_name">코인리 <small>Coinre</small></span>
       <span class="project-status" id="project-status-coinre" data-i18n="p5_chip">비공개 베타</span>
     </span>
     <span class="project-toggle" aria-hidden="true"></span>
   </summary>
-  <div class="project-panel">
-    <div class="project-media">
-      <figure><div class="project-frame"><img class="shot" src="assets/shot-coinre.svg" data-i18n-alt="alt_coinre" width="1105" height="802" loading="lazy" alt="코인리 시장 추세 대시보드 화면"></div><figcaption>Coinre — Market</figcaption></figure>
+  <div class="project-panel bp-sheet" data-sheet="05">
+    <div class="bp-head">
+      <span class="bp-sheet-id">SHEET 05 / 06</span>
+      <span class="bp-meta">
+        <span class="bp-chip" data-i18n="p5_chip">비공개 베타</span>
+      </span>
     </div>
-    <div class="project-copy">
-      <p data-i18n="p5_d">규칙 기반 주문 실행과 리스크 한도, 백테스트 검증을 다루는 퀀트 인프라 플랫폼</p>
-      <a class="project-link" href="https://coinre.store" data-i18n="visit">방문하기 ↗</a>
+    <div class="bp-body">
+      <div class="project-media bp-stage">
+        <figure>
+          <div class="project-frame">
+            <div class="bp-pin-wrap">
+              <img class="shot" src="assets/shot-coinre.svg" data-i18n-alt="alt_coinre" width="1105" height="802" loading="lazy" alt="코인리 시장 추세 대시보드 화면">
+              <button type="button" class="bp-pin" data-call="1" style="left:68.5%;top:5%" aria-label="주석 1: 시장·전략·거래소 메뉴">1</button>
+              <button type="button" class="bp-pin" data-call="2" style="left:48%;top:46%" aria-label="주석 2: BTC·ETH 현재가·하락 표시">2</button>
+              <button type="button" class="bp-pin" data-call="3" style="left:75%;top:70%" aria-label="주석 3: 50일 평균 대비 이격 구간">3</button>
+            </div>
+          </div>
+          <figcaption>Coinre — Market</figcaption>
+        </figure>
+      </div>
+      <div class="project-copy bp-spec">
+        <h3 class="bp-title" data-i18n-html="p5_name">코인리 <small>Coinre</small></h3>
+        <p class="bp-desc" data-i18n="p5_d">규칙 기반 주문 실행과 리스크 한도, 백테스트 검증을 다루는 퀀트 인프라 플랫폼</p>
+        <ol class="bp-calls" aria-label="화면 주석">
+          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p5_c1">시장·전략·거래소 메뉴</span></button></li>
+          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p5_c2">BTC·ETH 현재가·하락 표시</span></button></li>
+          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p5_c3">50일 평균 대비 이격 구간</span></button></li>
+        </ol>
+        <div class="bp-actions">
+          <a class="project-link" href="https://coinre.store" data-i18n="visit">방문하기 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </details>
 <details id="project-narago" name="labre-project">
-  <summary class="project-choice" aria-labelledby="project-name-narago project-status-narago">
-    <span class="node-dot" aria-hidden="true"></span>
+  <summary class="project-choice bp-tab" aria-labelledby="project-name-narago project-status-narago">
     <span class="project-number" aria-hidden="true">06</span>
-    <span>
+    <span class="bp-tab-copy">
       <span class="project-name" id="project-name-narago" data-i18n-html="p6_name">나라고 <small>NARAGO</small></span>
       <span class="project-status" id="project-status-narago" data-i18n="p6_chip">시험 운영 중</span>
     </span>
     <span class="project-toggle" aria-hidden="true"></span>
   </summary>
-  <div class="project-panel">
-    <div class="project-media">
-      <figure><div class="project-frame"><img class="shot" src="assets/shot-narago-pc-search.webp" width="1100" height="688" loading="lazy" data-i18n-alt="alt_narago_search" alt="나라고 입찰공고 검색 화면"></div><figcaption>NARAGO — Search</figcaption></figure>
-      <figure><div class="project-frame"><img class="shot" src="assets/shot-narago-pc-home.webp" width="1100" height="345" loading="lazy" data-i18n-alt="alt_narago_home" alt="나라고 데스크톱 홈 화면"></div><figcaption>NARAGO — Desktop Home</figcaption></figure>
-      <figure><div class="project-frame"><div class="phone"><img src="assets/shot-narago-mobile-detail.webp" width="508" height="1100" loading="lazy" data-i18n-alt="alt_narago_detail" alt="나라고 입찰공고 상세 모바일 화면"></div></div><figcaption>NARAGO — Mobile Detail</figcaption></figure>
-      <figure><div class="project-frame"><div class="phone"><img src="assets/shot-narago-mobile-home.webp" width="666" height="1100" loading="lazy" data-i18n-alt="alt_narago_mobile" alt="나라고 모바일 홈 화면"></div></div><figcaption>NARAGO — Mobile Home</figcaption></figure>
+  <div class="project-panel bp-sheet" data-sheet="06">
+    <div class="bp-head">
+      <span class="bp-sheet-id">SHEET 06 / 06</span>
+      <span class="bp-meta">
+        <span class="bp-chip" data-i18n="p6_chip">시험 운영 중</span>
+      </span>
     </div>
-    <div class="project-copy">
-      <p data-i18n="p6_d">조달청·LH·방위사업청 입찰공고를 한곳에서 검색하고 우리 회사의 참가 가능 여부를 판정합니다. AI 담당자가 마감일과 할 일을 알려줍니다.</p>
-      <a class="project-link" href="https://narago.work" data-i18n="visit">방문하기 ↗</a>
+    <div class="bp-body">
+      <div class="project-media bp-stage">
+        <figure>
+          <div class="project-frame">
+            <div class="bp-pin-wrap">
+              <img class="shot" src="assets/shot-narago-pc-search.webp" width="1100" height="688" loading="lazy" data-i18n-alt="alt_narago_search" alt="나라고 입찰공고 검색 화면">
+              <button type="button" class="bp-pin" data-call="1" style="left:94.5%;top:19%" aria-label="주석 1: 공고명·기관명 검색·필터">1</button>
+              <button type="button" class="bp-pin" data-call="2" style="left:13.5%;top:29.5%" aria-label="주석 2: 마감 시각·남은 시간 표시">2</button>
+              <button type="button" class="bp-pin" data-call="3" style="left:94%;top:47%" aria-label="주석 3: 공고별 참가 판정 상태">3</button>
+            </div>
+          </div>
+          <figcaption>NARAGO — Search</figcaption>
+        </figure>
+        <figure>
+          <div class="project-frame"><img class="shot" src="assets/shot-narago-pc-home.webp" width="1100" height="345" loading="lazy" data-i18n-alt="alt_narago_home" alt="나라고 데스크톱 홈 화면"></div>
+          <figcaption>NARAGO — Desktop Home</figcaption>
+        </figure>
+        <figure>
+          <div class="project-frame"><div class="phone"><img src="assets/shot-narago-mobile-detail.webp" width="508" height="1100" loading="lazy" data-i18n-alt="alt_narago_detail" alt="나라고 입찰공고 상세 모바일 화면"></div></div>
+          <figcaption>NARAGO — Mobile Detail</figcaption>
+        </figure>
+        <figure>
+          <div class="project-frame"><div class="phone"><img src="assets/shot-narago-mobile-home.webp" width="666" height="1100" loading="lazy" data-i18n-alt="alt_narago_mobile" alt="나라고 모바일 홈 화면"></div></div>
+          <figcaption>NARAGO — Mobile Home</figcaption>
+        </figure>
+      </div>
+      <div class="project-copy bp-spec">
+        <h3 class="bp-title" data-i18n-html="p6_name">나라고 <small>NARAGO</small></h3>
+        <p class="bp-desc" data-i18n="p6_d">조달청·LH·방위사업청 입찰공고를 한곳에서 검색하고 우리 회사의 참가 가능 여부를 판정합니다. AI 담당자가 마감일과 할 일을 알려줍니다.</p>
+        <ol class="bp-calls" aria-label="화면 주석">
+          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p6_c1">공고명·기관명 검색·필터</span></button></li>
+          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p6_c2">마감 시각·남은 시간 표시</span></button></li>
+          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p6_c3">공고별 참가 판정 상태</span></button></li>
+        </ol>
+        <div class="bp-actions">
+          <a class="project-link" href="https://narago.work" data-i18n="visit">방문하기 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </details>
