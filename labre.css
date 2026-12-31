@@ -372,6 +372,35 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 .phone img{aspect-ratio:9/19;object-fit:cover;object-position:top center;background:#f7f4ec}
 
 .phone img{aspect-ratio:auto;height:auto;object-fit:contain}
+/* NARAGO screenshots share a height while preserving the full viewport. */
+.narago-shots{
+  --preview-height:clamp(280px,25vw,350px);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px 16px;
+}
+.narago-shots .shot{
+  height:var(--preview-height);
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
+.narago-shots .phone{
+  box-sizing:border-box;
+  width:fit-content;
+  max-width:100%;
+  height:var(--preview-height);
+}
+.narago-shots .phone img{width:auto;max-width:100%;height:100%;background:#111318}
+.narago-shots figcaption{text-align:center}
+@media(max-width:560px){
+  .narago-shots{--preview-height:clamp(240px,66vw,280px)}
+  .narago-shots figure:not(.phone-figure){grid-column:1/-1}
+  .narago-shots .shot{height:auto;aspect-ratio:16/10}
+  .narago-shots .phone{width:100%}
+  .narago-shots .phone img{width:100%}
+  .narago-shots figcaption{font-size:10px;letter-spacing:.06em}
+}
 
 /* 언어 선택 콤보박스 */
 .lang-switch{display:inline-flex;align-items:center;min-width:0;max-width:10rem}
