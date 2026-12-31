@@ -353,45 +353,49 @@ details[open]>.project-choice .project-toggle{transform:rotate(225deg)}
   position:absolute;
   pointer-events:none;
   opacity:0;
-  z-index:2;
+  z-index:4;
 }
 @media(min-width:961px){
   .project-panel::before{
-    top:calc(var(--project-preview-height) * 0.5);
-    left:calc(-1 * clamp(24px,3vw,48px));
-    width:clamp(100px,24%,200px);
+    top:var(--streak-y,44px);
+    left:var(--streak-x,-40px);
+    width:var(--streak-dist,48px);
     height:2px;
+    margin-top:-1px;
     background:linear-gradient(90deg,rgba(59,130,246,0),#9ec5ff 62%,#eef5ff 100%);
     transform-origin:left center;
-    transform:translateX(0) scaleX(.2);
+    transform:scaleX(.08);
   }
   html:not(.motion-paused) .project-panel.is-pulsing::before{
-    animation:project-streak-x .42s cubic-bezier(.22,1,.36,1) 1 forwards;
+    animation:project-streak-x .45s cubic-bezier(.22,1,.36,1) 1 forwards;
   }
 }
 @keyframes project-streak-x{
-  0%{opacity:0;transform:translateX(0) scaleX(.2)}
-  25%{opacity:1;transform:translateX(12px) scaleX(1)}
-  100%{opacity:0;transform:translateX(96px) scaleX(.35)}
+  0%{opacity:0;transform:scaleX(.08)}
+  28%{opacity:1;transform:scaleX(.62)}
+  72%{opacity:1;transform:scaleX(1)}
+  100%{opacity:0;transform:scaleX(1)}
 }
 @media(max-width:960px){
   .project-panel::before{
-    top:0;
-    left:0;
-    width:2px;
-    height:56px;
-    background:linear-gradient(180deg,rgba(59,130,246,0),#9ec5ff 62%,#eef5ff 100%);
+    top:-2px;
+    left:50%;
+    width:3px;
+    height:34px;
+    margin-left:-1.5px;
+    background:linear-gradient(180deg,rgba(59,130,246,0),#60a5fa 45%,#eef5ff 100%);
     transform-origin:top center;
     transform:translateY(0) scaleY(.25);
   }
   html:not(.motion-paused) .project-panel.is-pulsing::before{
-    animation:project-streak-y .38s cubic-bezier(.22,1,.36,1) 1 forwards;
+    animation:project-streak-y .45s cubic-bezier(.22,1,.36,1) 1 forwards;
   }
 }
 @keyframes project-streak-y{
   0%{opacity:0;transform:translateY(0) scaleY(.25)}
-  28%{opacity:1;transform:translateY(18px) scaleY(1)}
-  100%{opacity:0;transform:translateY(96px) scaleY(.35)}
+  28%{opacity:1;transform:translateY(4px) scaleY(1)}
+  72%{opacity:1;transform:translateY(14px) scaleY(1)}
+  100%{opacity:0;transform:translateY(26px) scaleY(.4)}
 }
 .project-showcase{
   --project-preview-height:clamp(215px,66vw,300px);
