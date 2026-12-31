@@ -38,35 +38,12 @@ main>section.hero.hero--night{
 .hero--night .night-video{ opacity:0; transition:opacity 1.6s ease; }
 .hero--night .night-video.is-playing{ opacity:1; }
 
-/* living cobalt light layers (canvas beams/motes + CSS dust + glow pulse) */
-.hero--night .night-canvas{
-  position:absolute; inset:0; width:100%; height:100%; display:block;
-  pointer-events:none; mix-blend-mode:screen; opacity:.92;
-}
+/* static soft cobalt aura (cheap radial gradient, no blend/animation loop) */
 .hero--night .night-glow{
-  position:absolute; inset:-4%; pointer-events:none; mix-blend-mode:screen;
+  position:absolute; inset:0; pointer-events:none;
   background:
-    radial-gradient(30% 42% at 54% 55%, rgba(59,130,246,.36), rgba(59,130,246,.12) 46%, rgba(59,130,246,0) 72%),
-    radial-gradient(22% 30% at 62% 40%, rgba(96,165,250,.22), rgba(59,130,246,0) 70%);
-  opacity:.5;
-  animation:night-glow-breathe 6.4s ease-in-out infinite;
-}
-@keyframes night-glow-breathe{
-  0%,100%{ opacity:.34; }
-  50%{ opacity:.86; }
-}
-.hero--night .night-dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.hero--night .night-dust i{
-  position:absolute; display:block; width:3px; height:3px; border-radius:50%;
-  background:#b7d6ff; box-shadow:0 0 6px 1px rgba(59,130,246,.85);
-  opacity:0; will-change:transform,opacity;
-  animation:night-dust-rise var(--d,15s) linear var(--dl,0s) infinite;
-}
-@keyframes night-dust-rise{
-  0%{ transform:translate3d(0,0,0) scale(.6); opacity:0; }
-  10%{ opacity:var(--o,.85); }
-  60%{ opacity:calc(var(--o,.85) * .6); }
-  100%{ transform:translate3d(var(--dx,10px), calc(-1 * var(--dy,180px)), 0) scale(1.15); opacity:0; }
+    radial-gradient(30% 42% at 54% 55%, rgba(59,130,246,.22), rgba(59,130,246,.07) 46%, rgba(59,130,246,0) 72%),
+    radial-gradient(22% 30% at 62% 40%, rgba(96,165,250,.13), rgba(59,130,246,0) 70%);
 }
 
 /* legibility scrims (left for the headline, bottom for the beam exit, top for the nav) */
@@ -92,7 +69,6 @@ main>section.hero.hero--night{
 }
 .hero--night .hero-eyebrow::before{
   content:""; width:28px; height:1px; flex:none; margin-right:12px; background:var(--night-cobalt);
-  box-shadow:0 0 10px rgba(59,130,246,.95);
 }
 .hero--night .hero-eyebrow .eyebrow-sep{ white-space:pre; }
 .hero--night .hero-eyebrow .eyebrow-sub{ display:inline; word-break:keep-all; }
@@ -103,9 +79,9 @@ main>section.hero.hero--night{
 .hero--night .hero-pause{
   position:absolute; right:clamp(14px,3vw,38px); bottom:clamp(14px,3svh,30px); z-index:5;
   display:inline-flex; align-items:center; gap:9px; height:34px; padding:0 13px;
-  background:rgba(9,12,17,.58); border:1px solid rgba(241,245,249,.26); color:#cbd5e1;
+  background:rgba(9,12,17,.78); border:1px solid rgba(241,245,249,.26); color:#cbd5e1;
   font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.18em;
-  cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  cursor:pointer;
   transition:border-color .2s, color .2s, background-color .2s;
 }
 .hero--night .hero-pause:hover{ border-color:#96bdff; color:#fff; }
@@ -118,36 +94,21 @@ main>section.hero.hero--night{
 }
 .hero--night .hero-pause em{ font-style:normal; }
 
-/* paused state: freeze ambient CSS animations; JS also pauses the video + rAF loops */
-html.motion-paused .hero--night .night-glow,
-html.motion-paused .hero--night .night-dust i,
-html.motion-paused .hero--night .scene img,
-html.motion-paused .beam-wide,
-html.motion-paused .beam-spark,
-html.motion-paused .beam-spark-halo,
-html.motion-paused .node-dot.lit::after,
-html.motion-paused .beacon i,
-html.motion-paused .hero--night .night-person{ animation-play-state:paused !important; }
+/* paused state: JS pauses the video and scroll parallax; hero ambient loops removed */
+html.motion-paused .hero--night .scene img{ animation-play-state:paused !important; }
 
 /* --------------------------------------------------------------------------
-   2. Full-page scroll-driven cobalt light rail (from the blueprint desk edge)
+   2. Full-page scroll-driven cobalt light rail (no blur filters / idle loops)
    -------------------------------------------------------------------------- */
 main{ position:relative; }
 .beam-layer{ position:absolute; left:0; top:0; width:100%; height:0; z-index:2; pointer-events:none; }
 .beam-svg{ position:absolute; left:0; top:0; display:block; overflow:visible; }
-.beam-guide{ fill:none; stroke:rgba(59,130,246,.14); stroke-width:1; stroke-linejoin:round; stroke-linecap:round; }
-.beam-wide{ fill:none; stroke:#3B82F6; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:.10; animation:beam-wide-breathe 3.2s ease-in-out infinite; }
-@keyframes beam-wide-breathe{ 0%,100%{ opacity:.06; } 50%{ opacity:.17; } }
-.beam-mid{ fill:none; stroke:#3B82F6; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; opacity:.5; }
-.beam-core{ fill:none; stroke:#9EC5FF; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
-.beam-spark-halo{ fill:rgba(59,130,246,.42); filter:url(#sparkBlur); animation:spark-pulse 2.6s ease-in-out infinite; }
-.beam-spark{ fill:#EEF5FF; transform-box:fill-box; transform-origin:center; animation:spark-breathe 1.9s ease-in-out infinite; }
-@keyframes spark-pulse{ 0%,100%{ opacity:.62; transform:scale(.86); } 50%{ opacity:.98; transform:scale(1.18); } }
-@keyframes spark-breathe{ 0%,100%{ transform:scale(.78); opacity:.86; } 50%{ transform:scale(1.5); opacity:1; } }
-/* continuous flowing energy comets along the cobalt rail (dash pattern + JS-driven offset; alive at scroll 0 too) */
-.beam-flow{ fill:none; stroke:#F6FAFF; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
-.beam-flow-mid{ fill:none; stroke:#8CC0FF; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
-.beam-flow-halo{ fill:none; stroke:#3B82F6; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; opacity:.8; filter:url(#flowBlur); }
+.beam-guide{ fill:none; stroke:rgba(59,130,246,.16); stroke-width:1; stroke-linejoin:round; stroke-linecap:round; }
+.beam-wide{ fill:none; stroke:#3B82F6; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; opacity:.14; }
+.beam-mid{ fill:none; stroke:#3B82F6; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; opacity:.55; }
+.beam-core{ fill:none; stroke:#B8D7FF; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.beam-spark-halo{ fill:rgba(59,130,246,.30); }
+.beam-spark{ fill:#EEF5FF; }
 
 /* cobalt node dots on the 01–06 project rows */
 
@@ -155,20 +116,17 @@ main{ position:relative; }
   position:absolute; left:var(--node-off,-38px); top:50%; transform:translateY(-50%);
   width:10px; height:10px; margin:0; border-radius:50%;
   background:#25282E; border:1px solid rgba(59,130,246,.62);
-  box-shadow:0 0 0 0 rgba(59,130,246,0);
-  transition:background .35s, border-color .35s, box-shadow .45s;
+  transition:background .25s, border-color .25s;
   pointer-events:none; z-index:2;
 }
 .node-dot::after{
-  content:""; position:absolute; inset:-7px; border-radius:50%;
-  border:1px solid rgba(59,130,246,0); transition:border-color .45s;
+  content:""; position:absolute; inset:-6px; border-radius:50%;
+  border:1px solid rgba(59,130,246,0); transition:border-color .25s;
 }
 .node-dot.lit{
   background:#3B82F6; border-color:#D5E6FF;
-  box-shadow:0 0 0 4px rgba(59,130,246,.16), 0 0 20px rgba(59,130,246,.85);
 }
-.node-dot.lit::after{ border-color:rgba(59,130,246,.28); animation:node-ring 2.2s ease-out infinite; }
-@keyframes node-ring{ 0%{ transform:scale(.7); opacity:.95; } 100%{ transform:scale(1.8); opacity:0; } }
+.node-dot.lit::after{ border-color:rgba(59,130,246,.34); }
 
 /* terminal beacon at the footer (contact@labre.work) */
 #contact .wrap{ position:relative; }
@@ -176,16 +134,14 @@ main{ position:relative; }
   position:absolute; left:var(--beacon-off,-50px); bottom:2px;
   width:14px; height:14px; border-radius:50%;
   background:#25282E; border:1px solid rgba(59,130,246,.6);
-  transition:background .35s, border-color .35s, box-shadow .5s;
+  transition:background .25s, border-color .25s;
   pointer-events:none; z-index:2;
 }
 .beacon i{
-  position:absolute; inset:-9px; border-radius:50%; border:1px solid rgba(59,130,246,.28);
-  animation:beacon-pulse 2.8s ease-out infinite;
+  position:absolute; inset:-7px; border-radius:50%; border:1px solid rgba(59,130,246,.28);
 }
-@keyframes beacon-pulse{ 0%{ transform:scale(.55); opacity:.85; } 100%{ transform:scale(1.5); opacity:0; } }
-.beacon.lit{ background:#3B82F6; border-color:#D5E6FF; box-shadow:0 0 0 5px rgba(59,130,246,.16), 0 0 28px rgba(59,130,246,.9); }
-.beacon.lit i{ border-color:rgba(59,130,246,.5); }
+.beacon.lit{ background:#3B82F6; border-color:#D5E6FF; }
+.beacon.lit i{ border-color:rgba(59,130,246,.48); }
 
 /* --------------------------------------------------------------------------
    2b. Foreground back-view figure (Flow Nano Banana 3 · 0 credits, local GrabCut cutout)
@@ -202,8 +158,7 @@ main{ position:relative; }
   transform:translate3d(0, var(--person-y, 0px), 0) scale(var(--person-s, 1));
   opacity:var(--person-o, .9);
   filter:saturate(.82) brightness(.9) contrast(1.02);
-  animation:night-person-breathe 7.6s ease-in-out infinite;
-  will-change:transform, opacity;
+  will-change:transform;
 }
 .hero--night .night-person img{
   display:block; width:100%; height:100%; object-fit:contain; object-position:50% 0;
@@ -218,25 +173,12 @@ main{ position:relative; }
   background:
     linear-gradient(0deg, rgba(6,8,12,.92) 0%, rgba(6,8,12,.52) 34%, rgba(6,8,12,.14) 68%, rgba(6,8,12,0) 100%);
 }
-@keyframes night-person-breathe{
-  0%,100%{ opacity:calc(var(--person-o, .9) * .88); }
-  50%{ opacity:var(--person-o, .9); }
-}
 
 /* --------------------------------------------------------------------------
-   3. Reduced motion — keep the ambient light / dust / pulse / beam comets alive
-      (labre.css blanket-kills animations under reduce; these rules re-enable ours)
+   3. Reduced motion — pause video by default in JS; MOTION toggle lets users opt in
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce){
-  html:not(.motion-paused) .hero--night .night-glow{ animation:night-glow-breathe 6.4s ease-in-out infinite !important; }
-  html:not(.motion-paused) .hero--night .night-dust i{ animation:night-dust-rise var(--d,15s) linear var(--dl,0s) infinite !important; }
-  html:not(.motion-paused) .beam-wide{ animation:beam-wide-breathe 3.2s ease-in-out infinite !important; }
-  html:not(.motion-paused) .beam-spark{ animation:spark-breathe 1.9s ease-in-out infinite !important; }
-  html:not(.motion-paused) .beam-spark-halo{ animation:spark-pulse 2.6s ease-in-out infinite !important; }
-  html:not(.motion-paused) .node-dot.lit::after{ animation:node-ring 2.2s ease-out infinite !important; }
-  html:not(.motion-paused) .beacon i{ animation:beacon-pulse 2.8s ease-out infinite !important; }
   html:not(.motion-paused) .hero--night .hero-pause{ transition:none !important; }
-  html:not(.motion-paused) .hero--night .night-person{ animation:night-person-breathe 7.6s ease-in-out infinite !important; }
 }
 
 /* --------------------------------------------------------------------------
@@ -276,18 +218,14 @@ main{ position:relative; }
   .hero--night .hero-pause{
     top:calc(72px + env(safe-area-inset-top, 0px)); right:auto; left:12px; bottom:auto; height:30px; padding:0 10px; font-size:10px;
   }
-  .hero--night .night-dust i{ width:2.5px; height:2.5px; }
   .hero--night .night-person{
     left:10px; right:auto; height:88%; bottom:-47%;
     --person-o:.84;
   }
   .hero--night .night-person-fade{ left:0; right:0; height:30%; }
-  .beam-wide{ stroke-width:3.5; }
+  .beam-wide{ stroke-width:4; }
   .beam-mid{ stroke-width:1.8; }
   .beam-core{ stroke-width:1.2; }
-  .beam-flow{ stroke-width:1.1; }
-  .beam-flow-mid{ stroke-width:1.6; }
-  .beam-flow-halo{ stroke-width:3.5; }
   .node-dot{ width:7px; height:7px; left:var(--node-off,-25px); }
   .node-dot::after{ inset:-4px; }
   .beacon{ width:10px; height:10px; left:var(--beacon-off,-27px); }

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   LABRE — 설계자의 밤 (The Architect's Night) hero runtime · 2026-12-24
-   1) video layer (16 s ping-pong loop) + ambient canvas cobalt light + dust
-   2) scroll-driven cobalt light rail: blueprint desk edge → 01–05 nodes → beacon
-   3) flowing comet pulse (alive at scroll 0) + manual MOTION toggle
-   Everything runs regardless of prefers-reduced-motion; the toggle pauses it.
+   LABRE — 설계자의 밤 (The Architect's Night) hero runtime · lightweight build
+   1) desktop-only video layer (>720px, paused when off-screen or hidden)
+   2) scroll-driven cobalt light rail: blueprint desk edge → 01–06 nodes → beacon
+      (no blur filters, no dust DOM, no canvas overlay, no idle rAF loops)
+   3) respects prefers-reduced-motion (starts paused; MOTION toggle opts back in)
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,8 +13,6 @@
   var scene = hero ? hero.querySelector('.night-scene') : null;
   var poster = hero ? hero.querySelector('.night-poster') : null;
   var video = hero ? hero.querySelector('.night-video') : null;
-  var canvas = hero ? hero.querySelector('.night-canvas') : null;
-  var dustBox = hero ? hero.querySelector('.night-dust') : null;
   var person = hero ? hero.querySelector('.night-person') : null;
   var pauseBtn = hero ? hero.querySelector('.hero-pause') : null;
   var header = document.querySelector('header.nav');
@@ -25,95 +23,68 @@
   var core = document.getElementById('beamCore');
   var spark = document.getElementById('beamSpark');
   var sparkHalo = document.getElementById('beamSparkHalo');
-  var flowHalo = document.getElementById('beamFlowHalo');
-  var flowMid = document.getElementById('beamFlowMid');
-  var flowCore = document.getElementById('beamFlowCore');
-  var beamMask = document.getElementById('beamMask');
-  var beamMaskPath = document.getElementById('beamMaskPath');
   var dots = [].slice.call(document.querySelectorAll('#projects .node-dot'));
   var beacon = document.getElementById('beacon');
 
   if (!hero || !svg) return;
 
   var prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var desktopVideoMQ = window.matchMedia ? window.matchMedia('(min-width: 721px)') : null;
+  var heroInView = true;
+
   if (prefersReduced) {
     root.classList.add('motion-paused');
     if (pauseBtn) {
       pauseBtn.classList.add('is-paused');
       pauseBtn.setAttribute('aria-pressed', 'true');
     }
-    if (video) {
-      video.autoplay = false;
-      video.pause();
-    }
   }
 
   var paused = function () { return root.classList.contains('motion-paused'); };
-  var nowMs = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var wantsVideo = function () {
+    return !!video && !!video.dataset.src && (!desktopVideoMQ || desktopVideoMQ.matches);
+  };
 
-  /* ---------- 1. video layer ---------- */
-  function tryPlayVideo() {
-    if (!video || paused()) return;
+  /* ---------- 1. desktop-only video layer (never downloaded <= 720px) ---------- */
+  function syncVideo() {
+    if (!video) return;
+    if (paused() || !heroInView || document.hidden || !wantsVideo()) {
+      if (!video.paused) video.pause();
+      return;
+    }
+    if (!video.getAttribute('src')) {
+      video.src = video.dataset.src;
+      video.load();
+    }
     var p = video.play();
     if (p && p.catch) p.catch(function () { /* autoplay blocked → poster stays */ });
   }
   if (video) {
     video.addEventListener('playing', function () { video.classList.add('is-playing'); });
-    video.addEventListener('pause', function () { if (paused()) return; });
-    tryPlayVideo();
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && !paused()) tryPlayVideo();
-    });
+    syncVideo();
+    document.addEventListener('visibilitychange', syncVideo);
+    if (desktopVideoMQ) {
+      if (desktopVideoMQ.addEventListener) desktopVideoMQ.addEventListener('change', syncVideo);
+      else if (desktopVideoMQ.addListener) desktopVideoMQ.addListener(syncVideo);
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        if (!entries.length) return;
+        heroInView = entries[0].isIntersecting;
+        syncVideo();
+      }, { threshold: 0 }).observe(hero);
+    }
     ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, function once() {
-        if (!paused()) tryPlayVideo();
+        syncVideo();
         window.removeEventListener(ev, once);
       }, { passive: true });
     });
   }
 
-  /* ---------- 2. drifting dust motes ---------- */
-  if (dustBox) {
-    for (var di = 0; di < 18; di++) {
-      var e = document.createElement('i');
-      var x = 24 + Math.random() * 64;
-      var y = 16 + Math.random() * 76;
-      e.style.left = x.toFixed(2) + '%';
-      e.style.top = y.toFixed(2) + '%';
-      e.style.setProperty('--d', (12 + Math.random() * 12).toFixed(1) + 's');
-      e.style.setProperty('--dl', (-Math.random() * 22).toFixed(1) + 's');
-      e.style.setProperty('--dx', Math.round((Math.random() * 2 - 1) * 26) + 'px');
-      e.style.setProperty('--dy', (120 + Math.random() * 200).toFixed(0) + 'px');
-      e.style.setProperty('--o', (0.3 + Math.random() * 0.55).toFixed(2));
-      var sz = (2 + Math.random() * 2).toFixed(1);
-      e.style.width = sz + 'px';
-      e.style.height = sz + 'px';
-      if (di % 5 === 0) e.style.background = '#7fb6ff';
-      dustBox.appendChild(e);
-    }
-  }
-
-  /* ---------- 3. canvas cobalt hologram: rising light shafts, motes, glow pulse ---------- */
-  /* zone in hero-image coordinates (1280×720): the glowing wireframe column */
+  /* ---------- 2. cover transform helper (maps 1280×720 blueprint edge) ---------- */
   var IMG_W = 1280, IMG_H = 720;
-  var ZONE = { x0: 470, x1: 870, y0: 120, y1: 640 };
-  var cctx = canvas ? canvas.getContext('2d') : null;
-  var cw = 0, ch = 0, cScale = 1, cOx = 0, cOy = 0;
-  var motes = [];
-  (function seedMotes() {
-    var s = 7;
-    function rnd() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
-    for (var i = 0; i < 30; i++) {
-      motes.push({
-        x: ZONE.x0 + rnd() * (ZONE.x1 - ZONE.x0),
-        y: ZONE.y0 + rnd() * (ZONE.y1 - ZONE.y0),
-        r: 1.5 + rnd() * 2.4,
-        sp: 26 + rnd() * 52,           // px / s upward (image space)
-        ph: rnd() * Math.PI * 2,
-        am: 0.25 + rnd() * 0.5
-      });
-    }
-  })();
+  var cScale = 1, cOx = 0, cOy = 0;
 
   function readCover() {
     if (!scene || !poster) return;
@@ -122,85 +93,13 @@
     var parts = (cs.objectPosition || '50% 50%').split(' ');
     var px = parseFloat(parts[0]) / 100; if (isNaN(px)) px = 0.5;
     var py = parseFloat(parts[1]) / 100; if (isNaN(py)) py = 0.5;
-    var s = Math.max(r.width / IMG_W, r.height / IMG_H);
-    cScale = s;
-    cOx = (IMG_W * s - r.width) * px;
-    cOy = (IMG_H * s - r.height) * py;
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    cw = r.width; ch = r.height;
-    if (canvas) {
-      canvas.width = Math.round(cw * dpr);
-      canvas.height = Math.round(ch * dpr);
-      if (cctx) cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    cScale = Math.max(r.width / IMG_W, r.height / IMG_H);
+    cOx = (IMG_W * cScale - r.width) * px;
+    cOy = (IMG_H * cScale - r.height) * py;
   }
 
-  function drawHolo(t) {
-    if (!cctx || paused() || !cw) return;
-    cctx.clearRect(0, 0, cw, ch);
-    cctx.globalCompositeOperation = 'lighter';
-    function X(ix) { return ix * cScale - cOx; }
-    function Y(iy) { return iy * cScale - cOy; }
-
-    /* blueprint glow pulse on the desk */
-    var bx = X(640), by = Y(548);
-    var pulse = 0.5 + 0.5 * Math.sin(t * 0.9);
-    var g0 = cctx.createRadialGradient(bx, by, 4, bx, by, 300 * cScale);
-    g0.addColorStop(0, 'rgba(120,180,255,' + (0.16 + 0.14 * pulse).toFixed(3) + ')');
-    g0.addColorStop(0.45, 'rgba(59,130,246,' + (0.08 + 0.07 * pulse).toFixed(3) + ')');
-    g0.addColorStop(1, 'rgba(59,130,246,0)');
-    cctx.fillStyle = g0;
-    cctx.fillRect(bx - 320 * cScale, by - 320 * cScale, 640 * cScale, 640 * cScale);
-
-    /* rising light shafts from the blueprint */
-    var shafts = 7;
-    for (var k = 0; k < shafts; k++) {
-      var ix = 500 + k * 54 + Math.sin(t * 0.32 + k * 1.9) * 14;
-      var sway = Math.sin(t * 0.45 + k * 1.3) * 16;
-      var xb = X(ix), xb2 = X(ix + 26);
-      var yTop = Y(96), yBot = Y(604);
-      var lg = cctx.createLinearGradient(0, yBot, 0, yTop);
-      var a = 0.035 + 0.045 * (0.5 + 0.5 * Math.sin(t * 0.7 + k * 1.7));
-      lg.addColorStop(0, 'rgba(96,165,250,' + (a * 1.5).toFixed(3) + ')');
-      lg.addColorStop(0.55, 'rgba(59,130,246,' + a.toFixed(3) + ')');
-      lg.addColorStop(1, 'rgba(59,130,246,0)');
-      cctx.fillStyle = lg;
-      cctx.beginPath();
-      cctx.moveTo(xb, yBot);
-      cctx.lineTo(xb2, yBot);
-      cctx.lineTo(xb2 + sway * cScale, yTop);
-      cctx.lineTo(xb + sway * cScale, yTop);
-      cctx.closePath();
-      cctx.fill();
-    }
-
-    /* rising cobalt motes inside the wireframe zone */
-    var span = ZONE.y1 - ZONE.y0;
-    for (var i = 0; i < motes.length; i++) {
-      var m = motes[i];
-      var yy = m.y - ((t * m.sp + m.ph * 40) % span);
-      if (yy < ZONE.y0) yy += span;
-      var xx = m.x + Math.sin(t * 0.8 + m.ph) * 12;
-      var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.7 + m.ph * 2.1));
-      var px = X(xx), py = Y(yy);
-      var rr = m.r * (0.8 + 0.5 * tw);
-      var mg = cctx.createRadialGradient(px, py, 0, px, py, rr * 4.5);
-      mg.addColorStop(0, 'rgba(214,233,255,' + (m.am * tw).toFixed(3) + ')');
-      mg.addColorStop(0.35, 'rgba(96,165,250,' + (m.am * tw * 0.55).toFixed(3) + ')');
-      mg.addColorStop(1, 'rgba(59,130,246,0)');
-      cctx.fillStyle = mg;
-      cctx.beginPath();
-      cctx.arc(px, py, rr * 4.5, 0, Math.PI * 2);
-      cctx.fill();
-    }
-    cctx.globalCompositeOperation = 'source-over';
-  }
-
-  /* ---------- 4. scroll-driven cobalt light rail ---------- */
-  /* hero anchor polyline in hero-image coordinates (1280×720): starts at the front edge of the
-     glowing blueprint roll on the drafting desk, flows off the desk edge down to the bottom */
+  /* ---------- 3. scroll-driven cobalt light rail ---------- */
   var HERO_PTS = (function () {
-    /* smooth cubic from the blueprint roll front edge (742,600) down-left off the frame bottom (500,720) */
     var P = [[742, 600], [706, 654], [624, 698], [500, 720]], out = [];
     for (var i = 0; i <= 14; i++) {
       var t = i / 14, u = 1 - t;
@@ -210,7 +109,6 @@
     }
     return out;
   })();
-  var FLOW = { period: 276, speed: 190, core: 58, mid: 104, halo: 152 };
   var beam = { len: 0, p0: 0, nodes: [], beaconLen: 0, beaconY: 0, railX: 0, docH: 0, heroBottom: 0, heroH: 0, firstY: 0, lastY: 0 };
 
   function docTop(el) {
@@ -270,7 +168,6 @@
     svg.setAttribute('height', '0');
     var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
 
-    /* 1) hero segment: map the blueprint-edge polyline into page coords and clip to the scene box */
     var pts = [];
     for (var i = 0; i < HERO_PTS.length; i++) {
       var PX = rect.l + HERO_PTS[i][0] * cScale - cOx;
@@ -299,7 +196,6 @@
       pts.push([fx, fy]);
     }
 
-    /* 2) sweep out from the desk edge down-left into the left rail below the hero */
     var last = pts[pts.length - 1];
     var xl = last[0], yl = last[1];
     var railStartY = heroBottom + 30;
@@ -309,10 +205,8 @@
     var c1y = narrow ? yl + 8 : Math.min(heroBottom + 26, Math.max(yl + 48, yl + 90));
     var c2x = narrow ? railX : railX + span * 0.55;
     var c2y = narrow ? yl + 110 : railStartY;
-    /* curve hugs the left margin on phones; sweeps wide on desktop */
     dParts.push('C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + railX.toFixed(1) + ' ' + railStartY.toFixed(1));
 
-    /* 3) straight down the rail to the footer beacon */
     var beaconY = docTop(beacon) + beacon.offsetHeight / 2;
     dParts.push('L' + railX.toFixed(1) + ' ' + beaconY.toFixed(1));
 
@@ -322,13 +216,6 @@
     wide.setAttribute('d', d);
     mid.setAttribute('d', d);
     core.setAttribute('d', d);
-    flowCore.setAttribute('d', d); flowMid.setAttribute('d', d); flowHalo.setAttribute('d', d);
-    beamMaskPath.setAttribute('d', d);
-    beamMask.setAttribute('x', 0); beamMask.setAttribute('y', 0);
-    beamMask.setAttribute('width', vw); beamMask.setAttribute('height', docH);
-    flowCore.style.strokeDasharray = FLOW.core + ' ' + (FLOW.period - FLOW.core);
-    flowMid.style.strokeDasharray = FLOW.mid + ' ' + (FLOW.period - FLOW.mid);
-    flowHalo.style.strokeDasharray = FLOW.halo + ' ' + (FLOW.period - FLOW.halo);
 
     var L = core.getTotalLength();
     beam.len = L;
@@ -369,7 +256,6 @@
     apply();
   }
 
-  /* path length whose page-Y is the given Y (the rail path only goes downward in Y) */
   function lenAtY(targetY) {
     var L = beam.len || 0;
     if (!L) return 0;
@@ -377,15 +263,14 @@
     if (targetY >= beam.lastY) return L;
     var lo = 0, hi = L;
     for (var i = 0; i < 26; i++) {
-      var mid = (lo + hi) / 2;
-      if (core.getPointAtLength(mid).y <= targetY) lo = mid; else hi = mid;
+      var m = (lo + hi) / 2;
+      if (core.getPointAtLength(m).y <= targetY) lo = m; else hi = m;
     }
     return lo;
   }
 
-  /* foreground back-view figure: faster parallax layer (scene 1.0 → figure 1.0 + 0.15 desktop / 0.08 mobile) + tiny scale */
   function applyParallax(y) {
-    if (!person) return;
+    if (!person || !heroInView) return;
     var narrow = (window.innerWidth || document.documentElement.clientWidth) <= 720;
     var f = narrow ? 0.08 : 0.15;
     var ty = -(y * f);
@@ -407,13 +292,10 @@
     var q = clamp(y / maxScroll, 0, 1);
     var L = beam.len || 1;
 
-    /* length clamp: the light beam tip sits at the vertical centre (50%) of the viewport that is visible
-       right now. At scroll 0 the blueprint-roll start (firstY) can lie below that centre, so keep at least
-       a 45px active spark segment from the start; unread page below stays dark until scrolled. */
     var tipCenter = y + vh * 0.50;
     var tipY = Math.max(beam.firstY + 45, tipCenter);
     var drawn = lenAtY(tipY);
-    if (q >= 0.998) drawn = L;                       /* very last screen → footer beacon = 100 % */
+    if (q >= 0.998) drawn = L;
     drawn = clamp(drawn, Math.min(14, L), L);
     var p = drawn / L;
 
@@ -423,8 +305,6 @@
     wide.style.strokeDashoffset = off;
     mid.style.strokeDashoffset = off;
     core.style.strokeDashoffset = off;
-    beamMaskPath.style.strokeDasharray = drawn.toFixed(1) + ' ' + (L + 500).toFixed(1);
-    beamMaskPath.style.strokeDashoffset = '0';
 
     var pt = core.getPointAtLength(L * p);
     spark.setAttribute('cx', pt.x.toFixed(2)); spark.setAttribute('cy', pt.y.toFixed(2));
@@ -477,30 +357,7 @@
   setTimeout(buildBeam, 400);
   setTimeout(buildBeam, 1500);
 
-  /* ---------- 5. animation loops ---------- */
-  var flowStart = nowMs();
-  function flowTick(now) {
-    var t = ((now || nowMs()) - flowStart) / 1000;
-    if (!paused()) {
-      var dist = t * FLOW.speed + Math.sin(t * 0.8) * 12;
-      var off = -((dist % FLOW.period + FLOW.period) % FLOW.period);
-      var o = off.toFixed(2) + 'px';
-      flowCore.style.strokeDashoffset = o;
-      flowMid.style.strokeDashoffset = o;
-      flowHalo.style.strokeDashoffset = o;
-      window.__nightFlowT = t;
-    }
-    window.requestAnimationFrame(flowTick);
-  }
-  window.requestAnimationFrame(flowTick);
-
-  function holoTick(now) {
-    if (!paused()) drawHolo(((now || nowMs()) - flowStart) / 1000);
-    window.requestAnimationFrame(holoTick);
-  }
-  window.requestAnimationFrame(holoTick);
-
-  /* ---------- 6. manual MOTION toggle ---------- */
+  /* ---------- 4. manual MOTION toggle ---------- */
   var LABELS = {
     ko: { pause: '배경 모션 일시정지', play: '배경 모션 재생', on: 'MOTION', off: 'PAUSED' },
     en: { pause: 'Pause background motion', play: 'Resume background motion', on: 'MOTION', off: 'PAUSED' },
@@ -523,10 +380,7 @@
       var isPaused = root.classList.toggle('motion-paused');
       pauseBtn.classList.toggle('is-paused', isPaused);
       pauseBtn.setAttribute('aria-pressed', String(isPaused));
-      if (video) {
-        if (isPaused) video.pause();
-        else tryPlayVideo();
-      }
+      syncVideo();
       updatePauseLabel();
     });
     window.addEventListener('labre-lang', updatePauseLabel);
