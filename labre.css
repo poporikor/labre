@@ -71,8 +71,8 @@ dd,li p{color:#A3AAB5}
   --paper-muted:#334466;
   --paper-blue:#1e4fa3;
   --paper-line:rgba(30,79,163,.42);
-  --paper-grid-fine:rgba(30,79,163,.085);
-  --paper-grid-major:rgba(30,79,163,.17);
+  --paper-grid-fine:rgba(30,79,163,.042);
+  --paper-grid-major:rgba(30,79,163,.09);
   --paper-yellow:#dfb75e;
   --paper-green:#14532d;
   background-color:var(--paper);
