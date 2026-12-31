@@ -372,6 +372,7 @@ ol span.chip::before{content:"— ";width:auto;height:auto;background:none;color
 .phone img{aspect-ratio:9/19;object-fit:cover;object-position:top center;background:#f7f4ec}
 
 .phone img{aspect-ratio:auto;height:auto;object-fit:contain}
+.narago-shots .shot{aspect-ratio:auto}
 
 /* 언어 선택 콤보박스 */
 .lang-switch{display:inline-flex;align-items:center;min-width:0;max-width:10rem}
