@@ -17,6 +17,7 @@
   var dustBox = hero ? hero.querySelector('.night-dust') : null;
   var person = hero ? hero.querySelector('.night-person') : null;
   var pauseBtn = hero ? hero.querySelector('.hero-pause') : null;
+  var header = document.querySelector('header.nav');
   var svg = document.getElementById('beamSvg');
   var guide = document.getElementById('beamGuide');
   var wide = document.getElementById('beamWide');
@@ -33,6 +34,19 @@
   var beacon = document.getElementById('beacon');
 
   if (!hero || !svg) return;
+
+  var prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (prefersReduced) {
+    root.classList.add('motion-paused');
+    if (pauseBtn) {
+      pauseBtn.classList.add('is-paused');
+      pauseBtn.setAttribute('aria-pressed', 'true');
+    }
+    if (video) {
+      video.autoplay = false;
+      video.pause();
+    }
+  }
 
   var paused = function () { return root.classList.contains('motion-paused'); };
   var nowMs = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
@@ -225,8 +239,8 @@
     var vw = document.documentElement.clientWidth;
     var narrow = vw <= 660;
     var proj = document.querySelector('#projects .wrap');
-    var wrapLeft = proj ? proj.getBoundingClientRect().left : 24;
-    var railX = Math.max(narrow ? 12 : 14, wrapLeft - (narrow ? 11 : 32));
+    var wrapLeft = proj ? proj.getBoundingClientRect().left : (narrow ? 34 : 24);
+    var railX = Math.max(narrow ? 12 : 14, wrapLeft - (narrow ? 22 : 32));
     return { vw: vw, wrapLeft: wrapLeft, railX: railX, narrow: narrow };
   }
 
@@ -386,6 +400,7 @@
   function apply() {
     ticking = false;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 40);
     var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
     var maxScroll = Math.max(1, docH - vh);
