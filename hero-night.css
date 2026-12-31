@@ -4,7 +4,7 @@
    - full-bleed night concrete studio: 2K keyframe + 16 s ping-pong Veo/Omni loop
      + 2D canvas cobalt light beams / rising motes + CSS dust + breathing glow
    - scroll-driven cobalt light rail from the blueprint desk edge through the
-     01–05 project nodes down to the footer beacon (contact@labre.work)
+     01–06 project nodes down to the footer beacon (contact@labre.work)
    - keeps the ambient light / video / pulse ALIVE under prefers-reduced-motion
      (the owner's Windows PC has OS animations off); a manual MOTION toggle pauses it
    ========================================================================== */
@@ -146,8 +146,8 @@ main{ position:relative; }
 .beam-flow-mid{ fill:none; stroke:#8CC0FF; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
 .beam-flow-halo{ fill:none; stroke:#3B82F6; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; opacity:.8; filter:url(#flowBlur); }
 
-/* cobalt node dots on the 01–05 project rows */
-#projects ol li{ position:relative; }
+/* cobalt node dots on the 01–06 project rows */
+
 .node-dot{
   position:absolute; left:var(--node-off,-38px); top:50%; transform:translateY(-50%);
   width:10px; height:10px; margin:0; border-radius:50%;
