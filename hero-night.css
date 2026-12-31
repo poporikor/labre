@@ -103,12 +103,14 @@ html.motion-paused .hero--night .scene img{ animation-play-state:paused !importa
 main{ position:relative; }
 .beam-layer{ position:absolute; left:0; top:0; width:100%; height:0; z-index:2; pointer-events:none; }
 .beam-svg{ position:absolute; left:0; top:0; display:block; overflow:visible; }
-.beam-guide{ fill:none; stroke:rgba(59,130,246,.16); stroke-width:1; stroke-linejoin:round; stroke-linecap:round; }
+.beam-guide{ fill:none; stroke:url(#beamGuideGrad); stroke-width:1; stroke-linejoin:round; stroke-linecap:round; }
 .beam-wide{ fill:none; stroke:#3B82F6; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; opacity:.14; }
-.beam-mid{ fill:none; stroke:#3B82F6; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; opacity:.55; }
-.beam-core{ fill:none; stroke:#B8D7FF; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.beam-mid{ fill:none; stroke:url(#beamMidGrad); stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; opacity:.62; }
+.beam-core{ fill:none; stroke:url(#beamCoreGrad); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .beam-spark-halo{ fill:rgba(59,130,246,.30); }
 .beam-spark{ fill:#EEF5FF; }
+.beam-spark-halo.on-paper{ fill:rgba(20,33,61,.18); }
+.beam-spark.on-paper{ fill:#dfb75e; stroke:#14213d; stroke-width:1.5; }
 
 /* cobalt node dots on section headers (about/projects/contact) and 01–06 project rows */
 :is(#about,#projects,#contact)>.wrap{ position:relative; }
@@ -137,6 +139,21 @@ main{ position:relative; }
 .node-dot.lit.is-flash::after{
   border-color:#9EC5FF;
   animation:node-flash-ring .55s cubic-bezier(.22,1,.36,1) 1 forwards;
+}
+/* High-contrast paper node dot on light #projects drafting sheet */
+.node-dot.section-dot[data-section="projects"]{
+  background:#f3f0e8;
+  border:1.5px solid #14213d;
+}
+.node-dot.section-dot[data-section="projects"].lit{
+  background:#dfb75e;
+  border-color:#14213d;
+}
+.node-dot.section-dot[data-section="projects"].lit::after{
+  border-color:rgba(29,78,216,.55);
+}
+.node-dot.section-dot[data-section="projects"].lit.is-flash::after{
+  border-color:#1d4ed8;
 }
 @keyframes node-flash-ring{
   0%{ opacity:1; transform:scale(.65); }

@@ -121,6 +121,45 @@
   var lastActiveId = null;
   var lastScrolled = null;
   var lastBeaconLit = false;
+  var lastOnPaper = false;
+  var projGradIds = ['beamGuideGrad', 'beamMidGrad', 'beamCoreGrad'];
+
+  function updateBeamGradients(docH, projTop, projBottom) {
+    var h = Math.max(1, docH);
+    var t = clamp(projTop / h, 0, 1);
+    var b = clamp(projBottom / h, 0, 1);
+    var tStr = t.toFixed(5);
+    var bStr = b.toFixed(5);
+    var specs = {
+      beamGuideGrad: ['rgba(59,130,246,.16)', 'rgba(30,79,163,.30)'],
+      beamMidGrad: ['#3B82F6', '#1e4fa3'],
+      beamCoreGrad: ['#B8D7FF', '#1d4ed8']
+    };
+    var NS = 'http://www.w3.org/2000/svg';
+    for (var g = 0; g < projGradIds.length; g++) {
+      var id = projGradIds[g];
+      var grad = document.getElementById(id);
+      if (!grad) continue;
+      grad.setAttribute('y1', '0');
+      grad.setAttribute('y2', String(h));
+      var cols = specs[id];
+      var stops = [
+        ['0', cols[0]],
+        [tStr, cols[0]],
+        [tStr, cols[1]],
+        [bStr, cols[1]],
+        [bStr, cols[0]],
+        ['1', cols[0]]
+      ];
+      while (grad.firstChild) grad.removeChild(grad.firstChild);
+      for (var k = 0; k < stops.length; k++) {
+        var st = document.createElementNS(NS, 'stop');
+        st.setAttribute('offset', stops[k][0]);
+        st.setAttribute('stop-color', stops[k][1]);
+        grad.appendChild(st);
+      }
+    }
+  }
 
   function docTop(el) {
     var y = 0;
@@ -296,6 +335,16 @@
       return secEl ? { id: id, top: docTop(secEl) } : null;
     }).filter(Boolean);
 
+    var projEl = document.getElementById('projects');
+    if (projEl) {
+      beam.projTop = docTop(projEl);
+      beam.projBottom = beam.projTop + projEl.offsetHeight;
+      updateBeamGradients(docH, beam.projTop, beam.projBottom);
+    } else {
+      beam.projTop = -1;
+      beam.projBottom = -1;
+    }
+
     svg.setAttribute('width', vw);
     svg.setAttribute('height', docH);
     svg.setAttribute('viewBox', '0 0 ' + vw + ' ' + docH);
@@ -409,6 +458,12 @@
 
     spark.setAttribute('cx', pt.x.toFixed(2)); spark.setAttribute('cy', pt.y.toFixed(2));
     sparkHalo.setAttribute('cx', pt.x.toFixed(2)); sparkHalo.setAttribute('cy', pt.y.toFixed(2));
+    var onPaper = beam.projTop >= 0 && pt.y >= beam.projTop && pt.y <= beam.projBottom;
+    if (onPaper !== lastOnPaper) {
+      lastOnPaper = onPaper;
+      spark.classList.toggle('on-paper', onPaper);
+      sparkHalo.classList.toggle('on-paper', onPaper);
+    }
 
     var lit = [];
     for (var i = 0; i < beam.nodes.length; i++) {
