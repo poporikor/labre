@@ -1,5 +1,6 @@
 const showcase = document.querySelector('.project-showcase');
 const desktop = matchMedia('(min-width: 961px)');
+let ready = false;
 
 if (CSS.supports('selector(details::details-content)')) {
   showcase.addEventListener('click', event => {
@@ -7,6 +8,21 @@ if (CSS.supports('selector(details::details-content)')) {
     if (desktop.matches && summary?.parentElement.open) event.preventDefault();
   });
 }
+
+showcase.addEventListener('toggle', event => {
+  if (!ready || !event.target.open) return;
+  if (document.documentElement.classList.contains('motion-paused')) return;
+  const panel = event.target.querySelector('.project-panel');
+  if (!panel) return;
+  panel.classList.remove('is-pulsing');
+  void panel.offsetWidth;
+  panel.classList.add('is-pulsing');
+  const clear = () => { panel.classList.remove('is-pulsing'); };
+  panel.addEventListener('animationend', clear, { once: true });
+  setTimeout(clear, 500);
+}, true);
+
+requestAnimationFrame(() => { ready = true; });
 
 for (const gallery of showcase.querySelectorAll('.project-media')) {
   const figures = [...gallery.querySelectorAll('figure')];

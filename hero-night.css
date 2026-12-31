@@ -110,8 +110,8 @@ main{ position:relative; }
 .beam-spark-halo{ fill:rgba(59,130,246,.30); }
 .beam-spark{ fill:#EEF5FF; }
 
-/* cobalt node dots on the 01–06 project rows */
-
+/* cobalt node dots on section headers (about/projects/contact) and 01–06 project rows */
+:is(#about,#projects,#contact)>.wrap{ position:relative; }
 .node-dot{
   position:absolute; left:var(--node-off,-38px); top:50%; transform:translateY(-50%);
   width:10px; height:10px; margin:0; border-radius:50%;
@@ -119,17 +119,31 @@ main{ position:relative; }
   transition:background .25s, border-color .25s;
   pointer-events:none; z-index:2;
 }
+.node-dot.section-dot{
+  top:6px; transform:none;
+  width:12px; height:12px;
+  left:var(--sec-node-off,-39px);
+}
 .node-dot::after{
   content:""; position:absolute; inset:-6px; border-radius:50%;
-  border:1px solid rgba(59,130,246,0); transition:border-color .25s;
+  border:1px solid rgba(59,130,246,0); opacity:0;
+  transform:scale(.7);
+  transition:border-color .25s, opacity .25s;
 }
 .node-dot.lit{
   background:#3B82F6; border-color:#D5E6FF;
 }
-.node-dot.lit::after{ border-color:rgba(59,130,246,.34); }
+.node-dot.lit::after{ border-color:rgba(59,130,246,.34); opacity:1; transform:scale(1); }
+.node-dot.lit.is-flash::after{
+  border-color:#9EC5FF;
+  animation:node-flash-ring .55s cubic-bezier(.22,1,.36,1) 1 forwards;
+}
+@keyframes node-flash-ring{
+  0%{ opacity:1; transform:scale(.65); }
+  100%{ opacity:0; transform:scale(2.15); }
+}
 
 /* terminal beacon at the footer (contact@labre.work) */
-#contact .wrap{ position:relative; }
 .beacon{
   position:absolute; left:var(--beacon-off,-50px); bottom:2px;
   width:14px; height:14px; border-radius:50%;
@@ -139,9 +153,20 @@ main{ position:relative; }
 }
 .beacon i{
   position:absolute; inset:-7px; border-radius:50%; border:1px solid rgba(59,130,246,.28);
+  transform:scale(1); opacity:1;
 }
 .beacon.lit{ background:#3B82F6; border-color:#D5E6FF; }
 .beacon.lit i{ border-color:rgba(59,130,246,.48); }
+.beacon.lit.is-flash i{
+  border-color:#9EC5FF;
+  animation:beacon-flash-ring .6s cubic-bezier(.22,1,.36,1) 1 forwards;
+}
+@keyframes beacon-flash-ring{
+  0%{ opacity:1; transform:scale(.6); }
+  100%{ opacity:0; transform:scale(2.1); }
+}
+html.motion-paused .node-dot.is-flash::after,
+html.motion-paused .beacon.is-flash i{ animation:none !important; }
 
 /* --------------------------------------------------------------------------
    2b. Foreground back-view figure (Flow Nano Banana 3 · 0 credits, local GrabCut cutout)
@@ -227,6 +252,7 @@ main{ position:relative; }
   .beam-mid{ stroke-width:1.8; }
   .beam-core{ stroke-width:1.2; }
   .node-dot{ width:7px; height:7px; left:var(--node-off,-25px); }
+  .node-dot.section-dot{ width:9px; height:9px; top:5px; left:var(--sec-node-off,-26px); }
   .node-dot::after{ inset:-4px; }
   .beacon{ width:10px; height:10px; left:var(--beacon-off,-27px); }
   .beacon i{ inset:-5px; }
