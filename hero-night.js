@@ -251,6 +251,9 @@
     var rect = { l: sr.left + window.pageXOffset, t: sr.top + sy, w: sr.width, h: sr.height };
     var heroTop = docTop(hero);
     var heroBottom = heroTop + hero.offsetHeight;
+    /* reset svg bounds before measuring so a taller previous viewport never inflates docH */
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
     var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
 
     /* 1) hero segment: map the blueprint-edge polyline into page coords and clip to the scene box */
