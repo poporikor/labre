@@ -10,7 +10,7 @@ html{scroll-padding-top:0}
 body{margin:0;background:var(--p-bg);color:var(--p-ink);font:400 18px/1.6 var(--font-text);word-break:keep-all}
 body .wrap{width:min(87.5%,1240px);margin:auto;padding:0;max-width:none}
 header.nav{position:fixed;inset:0 0 auto;z-index:20;width:100%;height:auto;background:#10162080;text-shadow:0 1px 6px #10141c;border:0;transition:background-color .2s ease}
-header.nav.is-scrolled{background:#101620e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header.nav.is-scrolled{background:#101620f2}
 header.nav.is-scrolled .wrap{height:64px;border-bottom-color:#f1f5f924}
 header.nav .wrap,nav,.brand,.actions,.btn{display:flex;align-items:center}
 header.nav .wrap{height:88px;justify-content:space-between;border-bottom:1px solid #f1f5f94a;transition:height .2s ease}
@@ -513,7 +513,7 @@ header.nav .lang-switch{margin-left:28px}
  body.menu-open header.nav .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
  body.menu-open header.nav .burger span:nth-child(2){opacity:0}
  body.menu-open header.nav .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
- header.nav nav{position:absolute;top:100%;left:0;right:0;margin:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:#141a24f2;backdrop-filter:blur(8px);border-bottom:1px solid #f1f5f94a;padding:8px 6% 14px}
+ header.nav nav{position:absolute;top:100%;left:0;right:0;margin:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:#141a24fa;border-bottom:1px solid #f1f5f94a;padding:8px 6% 14px}
  body.menu-open header.nav nav{display:flex}
  header.nav nav a{min-width:0;text-align:left;line-height:52px;font-size:17px;padding:0 4px;border-bottom:1px solid #f1f5f91f}
  header.nav nav a:last-child{border-bottom:0;text-align:left}
