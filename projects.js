@@ -96,7 +96,7 @@ for (const gallery of showcase.querySelectorAll('.project-media')) {
     figure.id = `${gallery.closest('details').id}-preview-${index + 1}`;
     button.type = 'button';
     button.setAttribute('aria-controls', figure.id);
-    thumbnail.src = image.getAttribute('src');
+    thumbnail.src = image.dataset.thumb || image.getAttribute('src');
     thumbnail.alt = '';
     thumbnail.loading = 'lazy';
     button.append(thumbnail);
