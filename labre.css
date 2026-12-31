@@ -496,12 +496,14 @@ html:not(.motion-paused) .project-panel.bp-sheet.is-pulsing::before{
 }
 .project-media figure[hidden]{display:none}
 .project-frame{
+  box-sizing:border-box;
   display:grid;
   place-items:center;
   width:fit-content;
   max-width:100%;
   height:auto;
-  max-height:100%;
+  max-height:var(--project-preview-height);
+  min-height:0;
   overflow:visible;
   border:1px solid rgba(143,184,255,.32);
   background:#0a101d;
@@ -525,7 +527,7 @@ html:not(.motion-paused) .project-panel.bp-sheet.is-pulsing::before{
   width:auto;
   height:auto;
   max-width:100%;
-  max-height:var(--project-preview-height);
+  max-height:calc(var(--project-preview-height) - 2px);
   min-height:0;
   object-fit:contain;
 }
@@ -575,8 +577,15 @@ html:not(.motion-paused) .project-panel.bp-sheet.is-pulsing::before{
   outline:2px solid #eef5ff;
   outline-offset:2px;
 }
+.bp-pin::after{
+  content:"";
+  display:none;
+  position:absolute;
+  background:#9cc2ff;
+  pointer-events:none;
+}
 .project-media figcaption{
-  margin-top:7px;
+  margin-top:9px;
   font:600 10.5px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:.1em;
   color:#9bb0cc;
@@ -734,21 +743,6 @@ html:not(.motion-paused) .project-panel.bp-sheet.is-pulsing::before{
   background:#1d4ed8;
   border-color:#eef5ff;
   color:#ffffff;
-}
-.bp-empty-meta{
-  display:flex;
-  align-items:center;
-  padding-top:4px;
-}
-.bp-empty-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:5px 10px;
-  border:1px solid rgba(143,184,255,.35);
-  background:#0f192c;
-  color:#9de2b0;
-  font:600 13px/1.3 LabreUI,sans-serif;
 }
 .bp-actions{
   margin-top:auto;
@@ -919,10 +913,13 @@ details[open]>.project-choice.bp-tab .project-toggle{
   }
   @media(max-width:960px){
     .project-showcase{
-      --project-preview-height:clamp(190px,54vw,290px);
+      --project-preview-height:clamp(185px,54vw,290px);
     }
     .bp-leader{display:none}
     .project-panel.bp-sheet::before{bottom:-12px}
+    .project-media.bp-stage{
+      padding:24px 20px 12px;
+    }
     .project-showcase details:nth-of-type(1)>.project-choice.bp-tab,
     .project-showcase details:nth-of-type(2)>.project-choice.bp-tab{grid-row:2}
     .project-showcase details:nth-of-type(3)>.project-choice.bp-tab,
@@ -934,12 +931,37 @@ details[open]>.project-choice.bp-tab .project-toggle{
       min-height:58px;
       gap:8px;
     }
+    /* Move pins to the outer blueprint margin on mobile so zero screenshot content is covered */
     .bp-pin{
-      width:19px;
-      height:19px;
-      font-size:10px;
+      width:16px;
+      height:16px;
+      font-size:9.5px;
       border-width:1.5px;
     }
+    .bp-pin[data-edge="left"]{
+      left:-11px!important;
+      top:var(--my,50%)!important;
+    }
+    .bp-pin[data-edge="right"]{
+      left:calc(100% + 11px)!important;
+      top:var(--my,50%)!important;
+    }
+    .bp-pin[data-edge="top"]{
+      top:-11px!important;
+      left:var(--mx,50%)!important;
+    }
+    .bp-pin-wrap--phone .bp-pin[data-edge="left"]{
+      left:-17px!important;
+    }
+    .bp-pin-wrap--phone .bp-pin[data-edge="right"]{
+      left:calc(100% + 17px)!important;
+    }
+    .bp-pin::after{display:block}
+    .bp-pin[data-edge="left"]::after{left:100%;top:50%;width:5px;height:1px;margin-top:-.5px}
+    .bp-pin[data-edge="right"]::after{right:100%;top:50%;width:5px;height:1px;margin-top:-.5px}
+    .bp-pin[data-edge="top"]::after{top:100%;left:50%;width:1px;height:5px;margin-left:-.5px}
+    .bp-pin-wrap--phone .bp-pin[data-edge="left"]::after{width:10px}
+    .bp-pin-wrap--phone .bp-pin[data-edge="right"]::after{width:10px}
   }
   @media(max-width:660px){
     .bp-head{padding-bottom:8px}
