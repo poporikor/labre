@@ -1,8 +1,9 @@
 /* ==========================================================================
    LABRE — 설계자의 밤 (The Architect's Night) hero runtime · lightweight build
    1) desktop-only video layer (>720px, paused when off-screen or hidden)
-   2) scroll-driven cobalt light rail: blueprint desk edge → 01–06 nodes → beacon
-      (no blur filters, no dust DOM, no canvas overlay, no idle rAF loops)
+   2) scroll-driven cobalt light rail with precomputed LUT (zero getPointAtLength
+      or scrollHeight reads during scroll) + one-shot section/node arrival flash
+      + top nav active location sync
    3) respects prefers-reduced-motion (starts paused; MOTION toggle opts back in)
    ========================================================================== */
 (function () {
@@ -16,6 +17,7 @@
   var person = hero ? hero.querySelector('.night-person') : null;
   var pauseBtn = hero ? hero.querySelector('.hero-pause') : null;
   var header = document.querySelector('header.nav');
+  var navLinks = [].slice.call(document.querySelectorAll('#site-menu a[href^="#"]'));
   var svg = document.getElementById('beamSvg');
   var guide = document.getElementById('beamGuide');
   var wide = document.getElementById('beamWide');
@@ -23,7 +25,7 @@
   var core = document.getElementById('beamCore');
   var spark = document.getElementById('beamSpark');
   var sparkHalo = document.getElementById('beamSparkHalo');
-  var dots = [].slice.call(document.querySelectorAll('#projects .node-dot'));
+  var dots = [].slice.call(document.querySelectorAll('.node-dot'));
   var beacon = document.getElementById('beacon');
 
   if (!hero || !svg) return;
@@ -98,7 +100,7 @@
     cOy = (IMG_H * cScale - r.height) * py;
   }
 
-  /* ---------- 3. scroll-driven cobalt light rail ---------- */
+  /* ---------- 3. scroll-driven cobalt light rail + precomputed LUT ---------- */
   var HERO_PTS = (function () {
     var P = [[742, 600], [706, 654], [624, 698], [500, 720]], out = [];
     for (var i = 0; i <= 14; i++) {
@@ -109,7 +111,16 @@
     }
     return out;
   })();
-  var beam = { len: 0, p0: 0, nodes: [], beaconLen: 0, beaconY: 0, railX: 0, docH: 0, heroBottom: 0, heroH: 0, firstY: 0, lastY: 0 };
+
+  var flashedEls = new Set();
+  var beam = {
+    len: 0, p0: 0, nodes: [], beaconLen: 0, beaconY: 0, railX: 0,
+    docH: 0, vh: 0, maxScroll: 1, heroBottom: 0, heroH: 0,
+    firstY: 0, lastY: 0, lut: [], sections: []
+  };
+  var lastActiveId = null;
+  var lastScrolled = null;
+  var lastBeaconLit = false;
 
   function docTop(el) {
     var y = 0;
@@ -144,12 +155,29 @@
 
   function placeOffsets(railX) {
     var projWrap = document.querySelector('#projects .wrap');
-    var dotEl = dots[0];
+    var dotEl = document.querySelector('#projects .project-choice .node-dot');
+    var secDotEl = document.querySelector('.node-dot.section-dot');
     var dotW = dotEl ? dotEl.offsetWidth : 10;
-    if (projWrap) root.style.setProperty('--node-off', Math.round(railX - projWrap.getBoundingClientRect().left - dotW / 2) + 'px');
+    var secDotW = secDotEl ? secDotEl.offsetWidth : 12;
+    if (projWrap) {
+      var projLeft = projWrap.getBoundingClientRect().left;
+      root.style.setProperty('--node-off', Math.round(railX - projLeft - dotW / 2) + 'px');
+      root.style.setProperty('--sec-node-off', Math.round(railX - projLeft - secDotW / 2) + 'px');
+    }
     var cWrap = document.querySelector('#contact .wrap');
     var beaconW = beacon ? beacon.offsetWidth : 14;
     if (cWrap) root.style.setProperty('--beacon-off', Math.round(railX - cWrap.getBoundingClientRect().left - beaconW / 2) + 'px');
+  }
+
+  function triggerFlashOnce(el) {
+    if (!el || flashedEls.has(el)) return;
+    flashedEls.add(el);
+    if (paused()) return;
+    el.classList.add('is-flash');
+    el.addEventListener('animationend', function onEnd() {
+      el.classList.remove('is-flash');
+      el.removeEventListener('animationend', onEnd);
+    });
   }
 
   function buildBeam() {
@@ -167,6 +195,7 @@
     svg.setAttribute('width', '0');
     svg.setAttribute('height', '0');
     var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
 
     var pts = [];
     for (var i = 0; i < HERO_PTS.length; i++) {
@@ -219,12 +248,25 @@
 
     var L = core.getTotalLength();
     beam.len = L;
-    beam.firstY = core.getPointAtLength(0).y;
-    beam.lastY = core.getPointAtLength(L).y;
+    beam.vw = vw;
     beam.railX = railX;
     beam.heroH = sr.height;
     beam.heroBottom = heroBottom;
     beam.docH = docH;
+    beam.vh = vh;
+    beam.maxScroll = Math.max(1, docH - vh);
+
+    /* precompute LUT once so scroll never calls getPointAtLength */
+    var lut = [];
+    var SAMPLES = 128;
+    for (var s = 0; s <= SAMPLES; s++) {
+      var sLen = L * s / SAMPLES;
+      var sp = core.getPointAtLength(sLen);
+      lut.push({ len: sLen, x: sp.x, y: sp.y });
+    }
+    beam.lut = lut;
+    beam.firstY = lut[0].y;
+    beam.lastY = lut[lut.length - 1].y;
 
     var arr = L + ' ' + L;
     guide.style.strokeDasharray = 'none';
@@ -232,22 +274,27 @@
     mid.style.strokeDasharray = arr; mid.style.strokeDashoffset = L;
     core.style.strokeDasharray = arr; core.style.strokeDashoffset = L;
 
-    function lenAt(x, y) {
-      var best = 0, bd = Infinity, N = 1400;
-      for (var i = 0; i <= N; i++) {
-        var pt = core.getPointAtLength(L * i / N);
-        var dx = pt.x - x, dy = pt.y - y, dd = dx * dx + dy * dy;
-        if (dd < bd) { bd = dd; best = i / N; }
+    function lenAtFromLut(x, y) {
+      var best = 0, bd = Infinity;
+      for (var j = 0; j < lut.length; j++) {
+        var dx = lut[j].x - x, dy = lut[j].y - y, dd = dx * dx + dy * dy;
+        if (dd < bd) { bd = dd; best = lut[j].len; }
       }
-      return best * L;
+      return best;
     }
-    beam.p0 = lenAt(railX, railStartY) / (L || 1);
+
+    beam.p0 = lenAtFromLut(railX, railStartY) / (L || 1);
     beam.nodes = dots.map(function (el) {
       var cy = docTop(el) + el.offsetHeight / 2;
-      return { el: el, x: railX, y: cy, len: lenAt(railX, cy) };
+      return { el: el, x: railX, y: cy, len: lenAtFromLut(railX, cy), lit: el.classList.contains('lit') };
     });
-    beam.beaconLen = lenAt(railX, beaconY);
+    beam.beaconLen = lenAtFromLut(railX, beaconY);
     beam.beaconY = beaconY;
+
+    beam.sections = ['about', 'projects', 'contact'].map(function (id) {
+      var secEl = document.getElementById(id);
+      return secEl ? { id: id, top: docTop(secEl) } : null;
+    }).filter(Boolean);
 
     svg.setAttribute('width', vw);
     svg.setAttribute('height', docH);
@@ -256,22 +303,70 @@
     apply();
   }
 
-  function lenAtY(targetY) {
-    var L = beam.len || 0;
-    if (!L) return 0;
-    if (targetY <= beam.firstY) return 0;
-    if (targetY >= beam.lastY) return L;
-    var lo = 0, hi = L;
-    for (var i = 0; i < 26; i++) {
-      var m = (lo + hi) / 2;
-      if (core.getPointAtLength(m).y <= targetY) lo = m; else hi = m;
+  /* interpolate length at Y purely from cached LUT (zero DOM/SVG reads) */
+  function sampleByY(targetY) {
+    var lut = beam.lut;
+    var n = lut.length;
+    if (!n) return { len: 0, x: 0, y: targetY };
+    if (targetY <= lut[0].y) return lut[0];
+    if (targetY >= lut[n - 1].y) return lut[n - 1];
+    var lo = 0, hi = n - 1;
+    while (lo + 1 < hi) {
+      var m = (lo + hi) >> 1;
+      if (lut[m].y <= targetY) lo = m; else hi = m;
     }
-    return lo;
+    var a = lut[lo], b = lut[hi];
+    var dy = b.y - a.y;
+    var t = dy > 0.001 ? clamp((targetY - a.y) / dy, 0, 1) : 0;
+    return {
+      len: a.len + (b.len - a.len) * t,
+      x: a.x + (b.x - a.x) * t,
+      y: a.y + (b.y - a.y) * t
+    };
+  }
+
+  function sampleByLen(targetLen) {
+    var lut = beam.lut;
+    var n = lut.length;
+    if (!n) return { len: 0, x: 0, y: 0 };
+    if (targetLen <= lut[0].len) return lut[0];
+    if (targetLen >= lut[n - 1].len) return lut[n - 1];
+    var lo = 0, hi = n - 1;
+    while (lo + 1 < hi) {
+      var m = (lo + hi) >> 1;
+      if (lut[m].len <= targetLen) lo = m; else hi = m;
+    }
+    var a = lut[lo], b = lut[hi];
+    var dl = b.len - a.len;
+    var t = dl > 0.001 ? clamp((targetLen - a.len) / dl, 0, 1) : 0;
+    return {
+      len: targetLen,
+      x: a.x + (b.x - a.x) * t,
+      y: a.y + (b.y - a.y) * t
+    };
+  }
+
+  function updateNav(y, vh) {
+    if (!navLinks.length || !beam.sections.length) return;
+    var probe = y + vh * 0.35;
+    var activeId = null;
+    for (var i = 0; i < beam.sections.length; i++) {
+      if (probe >= beam.sections[i].top) activeId = beam.sections[i].id;
+    }
+    if (activeId === lastActiveId) return;
+    lastActiveId = activeId;
+    for (var j = 0; j < navLinks.length; j++) {
+      var link = navLinks[j];
+      var match = activeId && link.getAttribute('href') === '#' + activeId;
+      link.classList.toggle('is-active', !!match);
+      if (match) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
   }
 
   function applyParallax(y) {
     if (!person || !heroInView) return;
-    var narrow = (window.innerWidth || document.documentElement.clientWidth) <= 720;
+    var narrow = beam.vw ? beam.vw <= 720 : ((window.innerWidth || 0) <= 720);
     var f = narrow ? 0.08 : 0.15;
     var ty = -(y * f);
     var sc = 1 + y * (narrow ? 0.00004 : 0.00007);
@@ -285,18 +380,24 @@
   function apply() {
     ticking = false;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (header) header.classList.toggle('is-scrolled', y > 40);
-    var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-    var maxScroll = Math.max(1, docH - vh);
+    var isScrolled = y > 40;
+    if (header && isScrolled !== lastScrolled) {
+      lastScrolled = isScrolled;
+      header.classList.toggle('is-scrolled', isScrolled);
+    }
+
+    var vh = beam.vh || window.innerHeight || 0;
+    var maxScroll = beam.maxScroll || 1;
     var q = clamp(y / maxScroll, 0, 1);
     var L = beam.len || 1;
 
+    updateNav(y, vh);
+
     var tipCenter = y + vh * 0.50;
     var tipY = Math.max(beam.firstY + 45, tipCenter);
-    var drawn = lenAtY(tipY);
-    if (q >= 0.998) drawn = L;
-    drawn = clamp(drawn, Math.min(14, L), L);
+    var sPt = q >= 0.998 ? sampleByLen(L) : sampleByY(tipY);
+    var drawn = clamp(sPt.len, Math.min(14, L), L);
+    var pt = drawn === sPt.len ? sPt : sampleByLen(drawn);
     var p = drawn / L;
 
     applyParallax(y);
@@ -306,25 +407,32 @@
     mid.style.strokeDashoffset = off;
     core.style.strokeDashoffset = off;
 
-    var pt = core.getPointAtLength(L * p);
     spark.setAttribute('cx', pt.x.toFixed(2)); spark.setAttribute('cy', pt.y.toFixed(2));
     sparkHalo.setAttribute('cx', pt.x.toFixed(2)); sparkHalo.setAttribute('cy', pt.y.toFixed(2));
 
     var lit = [];
     for (var i = 0; i < beam.nodes.length; i++) {
       var n = beam.nodes[i];
-      var on = p * L >= n.len - 0.5;
-      n.el.classList.toggle('lit', on);
+      var on = drawn >= n.len - 0.5;
+      if (on !== n.lit) {
+        n.lit = on;
+        n.el.classList.toggle('lit', on);
+        if (on) triggerFlashOnce(n.el);
+      }
       lit.push(on);
     }
-    var bOn = p * L >= beam.beaconLen - 0.5;
-    if (beacon) beacon.classList.toggle('lit', bOn);
+    var bOn = drawn >= beam.beaconLen - 0.5;
+    if (beacon && bOn !== lastBeaconLit) {
+      lastBeaconLit = bOn;
+      beacon.classList.toggle('lit', bOn);
+      if (bOn) triggerFlashOnce(beacon);
+    }
 
     window.__nightBeam = {
-      p: p, p0: beam.p0, q: q, len: L, railX: beam.railX, heroH: beam.heroH, heroBottom: beam.heroBottom, docH: docH,
+      p: p, p0: beam.p0, q: q, len: L, railX: beam.railX, heroH: beam.heroH, heroBottom: beam.heroBottom, docH: beam.docH,
       vh: vh, tipY: tipY, tipCenter: tipCenter, startY: beam.firstY, firstY: beam.firstY, lastY: beam.lastY,
-      sparkX: pt.x, sparkY: pt.y, drawn: drawn,
-      nodes: beam.nodes.map(function (n) { return { x: n.x, y: n.y, len: n.len }; }),
+      sparkX: pt.x, sparkY: pt.y, drawn: drawn, activeSection: lastActiveId,
+      nodes: beam.nodes.map(function (n) { return { x: n.x, y: n.y, len: n.len, sec: n.el.getAttribute('data-section') || null }; }),
       beaconY: beam.beaconY, beaconLen: beam.beaconLen,
       lit: lit, beaconLit: bOn, scroll: y, maxScroll: maxScroll
     };
