@@ -446,6 +446,11 @@
   window.addEventListener('resize', scheduleBuild);
   window.addEventListener('load', scheduleBuild);
   window.addEventListener('labre-lang', scheduleBuild);
+  var showcase = document.querySelector('.project-showcase');
+  if (showcase) {
+    showcase.addEventListener('toggle', scheduleBuild, true);
+    if (window.ResizeObserver) new ResizeObserver(scheduleBuild).observe(showcase);
+  }
   if (poster && !poster.complete) poster.addEventListener('load', scheduleBuild);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleBuild);
   if (window.ResizeObserver && hero) { try { new ResizeObserver(scheduleBuild).observe(hero); } catch (e) { /* noop */ } }

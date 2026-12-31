@@ -11,7 +11,7 @@ if (motion.matches && 'IntersectionObserver' in window) {
       target.classList.add('arrive');
     }
   });
-  document.querySelectorAll('section[id] h2, .statement, .capabilities > *, .projects-art, #projects li, .contact-copy, #inquiry, .company, .news')
+  document.querySelectorAll('section[id] h2, .statement, .capabilities > *, .projects-art, .project-choice, .contact-copy, #inquiry, .company, .news')
     .forEach(el => observer.observe(el));
   motion.addEventListener('change', () => {
     observer.disconnect();
