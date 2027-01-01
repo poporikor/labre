@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="labre.css?v=20261231o">
 <link rel="stylesheet" href="hero-night.css?v=20261231f">
 <script type="module" src="reveal.js?v=20261231b"></script>
-<script type="module" src="i18n.js?v=20270101b"></script>
+<script type="module" src="i18n.js?v=20270101c"></script>
 <script type="module" src="projects.js?v=20261231d"></script>
 <script type="module" src="notices.js?v=20261220e"></script>
 <script type="module" src="contact.js?v=20261220d"></script>
@@ -219,22 +219,46 @@
         <figure>
           <div class="project-frame">
             <div class="bp-pin-wrap">
-              <img class="shot" src="assets/shot-blogre.webp?v=hr1" srcset="assets/shot-blogre-sm.webp?v=hr1 960w, assets/shot-blogre.webp?v=hr1 1800w" sizes="(max-width: 960px) 72vw, 720px" data-i18n-alt="alt_blogre" width="1800" height="1012" loading="lazy" decoding="async" alt="블로그리 랜딩페이지 화면">
-              <button type="button" class="bp-pin" data-call="1" data-edge="right" style="left:78%;top:23%;--my:23%" aria-label="주석 1: 상품 검색부터 예약 발행까지">1</button>
-              <button type="button" class="bp-pin" data-call="2" data-edge="left" style="left:19%;top:75%;--my:75%" aria-label="주석 2: 자연어 AI 상품 검색">2</button>
-              <button type="button" class="bp-pin" data-call="3" data-edge="right" style="left:95%;top:69%;--my:69%" aria-label="주석 3: 수익링크 발급·자동 삽입">3</button>
+              <img class="shot" src="assets/shot-blogre-core.webp?v=bg2" srcset="assets/shot-blogre-core-sm.webp?v=bg2 960w, assets/shot-blogre-core.webp?v=bg2 1800w" sizes="(max-width: 960px) 72vw, 720px" data-thumb="assets/shot-blogre-core-sm.webp?v=bg2" data-i18n-alt="alt_blogre_core" width="1800" height="1125" loading="lazy" decoding="async" alt="블로그리 PC AI 상품 검색·예약 발행 업무 화면">
+              <button type="button" class="bp-pin" data-call="1" data-edge="top" style="left:62%;top:20.5%;--mx:44%" aria-label="주석 1: 자연어 AI 상품 검색과 점수">1</button>
+              <button type="button" class="bp-pin" data-call="2" data-edge="left" style="left:55%;top:66%;--my:66%" aria-label="주석 2: 예약 자동발행 큐">2</button>
+              <button type="button" class="bp-pin" data-call="3" data-edge="right" style="left:60%;top:12.5%;--my:12.5%" aria-label="주석 3: 수익링크 자동 연동">3</button>
             </div>
           </div>
-          <figcaption>Blogre — Landing</figcaption>
+          <figcaption data-i18n="cap_bg_core">블로그리 — PC 업무 화면</figcaption>
+        </figure>
+        <figure>
+          <div class="project-frame">
+            <div class="bp-pin-wrap">
+              <img class="shot" src="assets/shot-blogre.webp?v=bg2" srcset="assets/shot-blogre-sm.webp?v=bg2 960w, assets/shot-blogre.webp?v=bg2 1800w" sizes="(max-width: 960px) 72vw, 720px" data-thumb="assets/shot-blogre-sm.webp?v=bg2" data-i18n-alt="alt_blogre" width="1800" height="1125" loading="lazy" decoding="async" alt="블로그리 PC 첫 화면">
+              <button type="button" class="bp-pin" data-call="1" data-edge="left" style="left:62%;top:67.5%;--my:67.5%" aria-label="주석 1: 자연어 AI 상품 검색과 점수">1</button>
+              <button type="button" class="bp-pin" data-call="2" data-edge="right" style="left:51%;top:82.5%;--my:83%" aria-label="주석 2: 예약 자동발행 큐">2</button>
+              <button type="button" class="bp-pin" data-call="3" data-edge="right" style="left:95%;top:55%;--my:55%" aria-label="주석 3: 수익링크 자동 연동">3</button>
+            </div>
+          </div>
+          <figcaption data-i18n="cap_bg_landing">블로그리 — PC 첫 화면</figcaption>
+        </figure>
+        <figure>
+          <div class="project-frame">
+            <div class="phone">
+              <div class="bp-pin-wrap bp-pin-wrap--phone">
+                <img src="assets/shot-blogre-mobile.webp?v=bg2" data-thumb="assets/shot-blogre-mobile.webp?v=bg2" data-i18n-alt="alt_blogre_mobile" width="610" height="1320" loading="lazy" decoding="async" alt="블로그리 휴대폰 업무 화면">
+                <button type="button" class="bp-pin" data-call="1" data-edge="right" style="left:21%;top:25%;--my:13%" aria-label="주석 1: 자연어 AI 상품 검색과 점수">1</button>
+                <button type="button" class="bp-pin" data-call="2" data-edge="left" style="left:72%;top:40%;--my:40%" aria-label="주석 2: 예약 자동발행 큐">2</button>
+                <button type="button" class="bp-pin" data-call="3" data-edge="right" style="left:calc(100% + 18px);top:73.3%;--my:73.3%" aria-label="주석 3: 수익링크 자동 연동">3</button>
+              </div>
+            </div>
+          </div>
+          <figcaption data-i18n="cap_bg_mobile">블로그리 — 휴대폰</figcaption>
         </figure>
       </div>
       <div class="project-copy bp-spec">
         <h3 class="bp-title" data-i18n-html="p3_name">블로그리 <small>Blogre</small></h3>
         <p class="bp-desc" data-i18n="p3_d">AI 기반 콘텐츠 생성·발행 자동화 웹 플랫폼</p>
         <ol class="bp-calls" aria-label="화면 주석">
-          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p3_c1">상품 검색부터 예약 발행까지</span></button></li>
-          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p3_c2">자연어 AI 상품 검색</span></button></li>
-          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p3_c3">수익링크 발급·자동 삽입</span></button></li>
+          <li><button type="button" class="bp-call" data-call="1"><span class="bp-call-num" aria-hidden="true">1</span><span data-i18n="p3_c1">자연어 AI 상품 검색과 점수</span></button></li>
+          <li><button type="button" class="bp-call" data-call="2"><span class="bp-call-num" aria-hidden="true">2</span><span data-i18n="p3_c2">예약 자동발행 큐</span></button></li>
+          <li><button type="button" class="bp-call" data-call="3"><span class="bp-call-num" aria-hidden="true">3</span><span data-i18n="p3_c3">수익링크 자동 연동</span></button></li>
         </ol>
         <div class="bp-actions">
           <a class="project-link" href="https://blogre.site" data-i18n="visit">방문하기 ↗</a>
